@@ -1,0 +1,135 @@
+{
+  "id": "20261223143128-b600adb1",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "stopped",
+  "startedAt": "2026-12-23T14:31:28.842Z",
+  "deadline": "2026-12-23T22:31:28.842Z",
+  "requested": [],
+  "watch": false,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 56,
+      "status": "failed",
+      "step": 3,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Create strings.js containing capitalize and isPalindrome utility functions, and add unit tests in strings.test.js.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Create strings.js with exported functions capitalize(text) and isPalindrome(text). The capitalize function should capitalize the first letter of each word in a given string. The isPalindrome function should ignore spaces and case sensitivity when determining if a string reads the same forwards and backwards. Create strings.test.js to test both functions and verify all test cases pass.",
+          "implementation_steps": [
+            "Create strings.js file.",
+            "Implement capitalize(text) in strings.js to capitalize the first letter of each word.",
+            "Implement isPalindrome(text) in strings.js to check if the input string is a palindrome, ignoring spaces and case.",
+            "Export capitalize and isPalindrome from strings.js.",
+            "Create strings.test.js file.",
+            "Write unit tests in strings.test.js for capitalize and isPalindrome including the specified example cases.",
+            "Run tests to confirm all pass."
+          ],
+          "coding_instructions": "1. In strings.js, write and export a function `capitalize(text)` that returns the string with the first letter of each word capitalized (e.g., `capitalize(\"hello world\")` returns `\"Hello World\"`).\n2. In strings.js, write and export a function `isPalindrome(text)` that removes spaces, converts the text to lower case, and checks if it equals its reverse (e.g., `isPalindrome(\"Never odd or even\")` returns `true`).\n3. In strings.test.js, import `capitalize` and `isPalindrome` from `./strings.js` and write unit tests covering the requirement that `capitalize(\"hello world\")` returns `\"Hello World\"` and `isPalindrome(\"Never odd or even\")` returns `true`."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79"
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 3,
+          "selected_issue": {
+            "number": 56,
+            "title": "add string utilities",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/56"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Create strings.js containing capitalize and isPalindrome utility functions, and add unit tests in strings.test.js.",
+          "suggested_solution": "Create strings.js with exported functions capitalize(text) and isPalindrome(text). The capitalize function should capitalize the first letter of each word in a given string. The isPalindrome function should ignore spaces and case sensitivity when determining if a string reads the same forwards and backwards. Create strings.test.js to test both functions and verify all test cases pass.",
+          "implementation_steps": [
+            "Create strings.js file.",
+            "Implement capitalize(text) in strings.js to capitalize the first letter of each word.",
+            "Implement isPalindrome(text) in strings.js to check if the input string is a palindrome, ignoring spaces and case.",
+            "Export capitalize and isPalindrome from strings.js.",
+            "Create strings.test.js file.",
+            "Write unit tests in strings.test.js for capitalize and isPalindrome including the specified example cases.",
+            "Run tests to confirm all pass."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "1. In strings.js, write and export a function `capitalize(text)` that returns the string with the first letter of each word capitalized (e.g., `capitalize(\"hello world\")` returns `\"Hello World\"`).\n2. In strings.js, write and export a function `isPalindrome(text)` that removes spaces, converts the text to lower case, and checks if it equals its reverse (e.g., `isPalindrome(\"Never odd or even\")` returns `true`).\n3. In strings.test.js, import `capitalize` and `isPalindrome` from `./strings.js` and write unit tests covering the requirement that `capitalize(\"hello world\")` returns `\"Hello World\"` and `isPalindrome(\"Never odd or even\")` returns `true`."
+        },
+        "coding_agent": {
+          "success": false,
+          "error_details": "Cancelled by user stop request."
+        },
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T14:31:58.061Z",
+          "summary": {
+            "total_issues_processed": 3,
+            "issues_analyzed": 1,
+            "code_changes_completed": 0,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "failed",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "coding_agent",
+              "reason": "Cancelled by user stop request.",
+              "issue_number": 56
+            }
+          ],
+          "missing_results": [
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "coding_agent",
+      "reason": "Cancelled by user stop request."
+    },
+    {
+      "number": 11,
+      "status": "queued",
+      "step": 1,
+      "interrupted": 0,
+      "checkpoints": {}
+    },
+    {
+      "number": 10,
+      "status": "queued",
+      "step": 1,
+      "interrupted": 0,
+      "checkpoints": {}
+    }
+  ],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T14:31:58.248Z",
+  "endedAt": "2026-12-23T14:31:58.248Z"
+}

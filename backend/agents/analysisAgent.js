@@ -35,16 +35,41 @@ Return your response in valid JSON format:
 Do not assume information that is not provided.
 `;
 
-        const response = await ai.models.generateContent({
-            model: "gemini-3.5-flash-lite",
-            contents: prompt
-        });
+        const models = [...new Set([
+            process.env.GEMINI_MODEL,
+            "gemini-3.5-flash",
+            "gemini-3.6-flash",
+            "gemini-3.7-flash",
+            "gemini-3.1-flash-lite",
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite",
+            "gemini-3.8-flash",
+            "gemini-3.5-flash-lite"
+        ].filter(Boolean))];
+
+        let response;
+        let lastError;
+        for (const model of models) {
+            try {
+                response = await ai.models.generateContent({
+                    model,
+                    contents: prompt
+                });
+                console.log(`Analysis Completed with ${model}!`);
+                break;
+            } catch (error) {
+                lastError = error;
+                const msg = String(error && error.message || "");
+                const retryable = /429|503|UNAVAILABLE|RESOURCE_EXHAUSTED|quota|high demand/i.test(msg);
+                if (!retryable) throw error;
+                console.warn(`Analysis model ${model} unavailable/quota hit; trying next model...`);
+            }
+        }
+        if (!response) throw lastError;
 
         const result = JSON.parse(
             response.text.replace(/```json|```/g, "").trim()
         );
-
-        console.log("Analysis Completed!");
 
         return result;
 

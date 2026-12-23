@@ -55,7 +55,7 @@ export default function App() {
     const post = async (url, body) => {
         try {
             const data = await api(url, { method: "POST", body: JSON.stringify(body || {}) });
-            setSelected(data.id || "");
+            if (data.id) setSelected(data.id);
             await refresh();
         } catch (failure) {
             setError(failure.message);

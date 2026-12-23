@@ -1,0 +1,144 @@
+{
+  "id": "20261223142343-563093de",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "stopped",
+  "startedAt": "2026-12-23T14:23:43.102Z",
+  "deadline": "2026-12-23T22:23:43.102Z",
+  "requested": [],
+  "watch": false,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 11,
+      "status": "failed",
+      "step": 3,
+      "interrupted": 1,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Create todo.js with createTodoList() supporting add, complete, remove, and list methods, and add corresponding unit tests in todo.test.js.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Create todo.js exporting a createTodoList() factory function that maintains internal todo items state. Implement add(title), complete(id), remove(id), and list() methods. Validate inputs to throw an Error for empty titles or non-existent IDs. Write a comprehensive test suite in todo.test.js covering standard usage and error cases.",
+          "implementation_steps": [
+            "Create todo.js file.",
+            "Define createTodoList() factory function with internal state management (e.g., array/map) and an ID sequence counter.",
+            "Implement add(title) method: validate title is not empty (throw Error if empty), construct todo item with unique ID, add to state.",
+            "Implement complete(id) method: check if ID exists (throw Error if unknown), mark item as completed.",
+            "Implement remove(id) method: check if ID exists (throw Error if unknown), remove item from state.",
+            "Implement list() method: return the current list of todo items.",
+            "Export createTodoList from todo.js.",
+            "Create todo.test.js and write unit tests verifying all methods and expected Error throwing scenarios."
+          ],
+          "coding_instructions": "Ensure createTodoList() is properly exported from todo.js. Explicitly throw standard Error instances when title is an empty string or when complete(id) / remove(id) are called with unknown IDs. Write unit tests in todo.test.js covering successful operations as well as assertion of thrown errors."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79"
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 3,
+          "selected_issue": {
+            "number": 11,
+            "title": "Add todo list",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/11"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Create todo.js with createTodoList() supporting add, complete, remove, and list methods, and add corresponding unit tests in todo.test.js.",
+          "suggested_solution": "Create todo.js exporting a createTodoList() factory function that maintains internal todo items state. Implement add(title), complete(id), remove(id), and list() methods. Validate inputs to throw an Error for empty titles or non-existent IDs. Write a comprehensive test suite in todo.test.js covering standard usage and error cases.",
+          "implementation_steps": [
+            "Create todo.js file.",
+            "Define createTodoList() factory function with internal state management (e.g., array/map) and an ID sequence counter.",
+            "Implement add(title) method: validate title is not empty (throw Error if empty), construct todo item with unique ID, add to state.",
+            "Implement complete(id) method: check if ID exists (throw Error if unknown), mark item as completed.",
+            "Implement remove(id) method: check if ID exists (throw Error if unknown), remove item from state.",
+            "Implement list() method: return the current list of todo items.",
+            "Export createTodoList from todo.js.",
+            "Create todo.test.js and write unit tests verifying all methods and expected Error throwing scenarios."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "Ensure createTodoList() is properly exported from todo.js. Explicitly throw standard Error instances when title is an empty string or when complete(id) / remove(id) are called with unknown IDs. Write unit tests in todo.test.js covering successful operations as well as assertion of thrown errors."
+        },
+        "coding_agent": {
+          "success": false,
+          "error_details": "Cancelled by user stop request."
+        },
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T14:30:58.374Z",
+          "summary": {
+            "total_issues_processed": 3,
+            "issues_analyzed": 1,
+            "code_changes_completed": 0,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "failed",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "coding_agent",
+              "reason": "Cancelled by user stop request.",
+              "issue_number": 11
+            }
+          ],
+          "missing_results": [
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "coding_agent",
+      "reason": "Cancelled by user stop request."
+    },
+    {
+      "number": 10,
+      "status": "queued",
+      "step": 1,
+      "interrupted": 0,
+      "checkpoints": {}
+    },
+    {
+      "number": 9,
+      "status": "queued",
+      "step": 1,
+      "interrupted": 0,
+      "checkpoints": {}
+    }
+  ],
+  "interruptions": [
+    {
+      "stoppedAt": "2026-12-23T14:30:04.226Z",
+      "resumedAt": "2026-12-23T14:30:31.963Z",
+      "issue": 11,
+      "step": 3
+    }
+  ],
+  "heartbeatAt": "2026-12-23T14:30:59.370Z",
+  "endedAt": "2026-12-23T14:30:59.370Z"
+}

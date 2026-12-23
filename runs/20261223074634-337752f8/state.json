@@ -1,0 +1,15 @@
+{
+  "id": "20261223074634-337752f8",
+  "repo": "?/?",
+  "status": "failed",
+  "startedAt": "2026-12-23T07:46:34.301Z",
+  "deadline": "2026-12-23T15:46:34.301Z",
+  "requested": [],
+  "watch": false,
+  "fetched": false,
+  "issues": [],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T07:46:36.354Z",
+  "error": "Request failed with status code 401",
+  "endedAt": "2026-12-23T07:46:36.353Z"
+}

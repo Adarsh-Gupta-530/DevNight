@@ -1,0 +1,1373 @@
+{
+  "id": "20261223112731-5185258e",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "completed",
+  "startedAt": "2026-12-23T11:27:31.840Z",
+  "deadline": "2026-12-23T19:27:31.840Z",
+  "requested": [],
+  "watch": false,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 13,
+      "status": "pr_ready",
+      "step": 6,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Implement a groupBy utility function in arrays.js with corresponding unit tests in arrays.test.js.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Create `arrays.js` containing a `groupBy(items, key)` function that iterates over the input array and groups objects into an object based on the specified key. Create `arrays.test.js` to test various scenarios including normal grouping and empty arrays.",
+          "implementation_steps": [
+            "Create arrays.js and implement the groupBy(items, key) function.",
+            "Create arrays.test.js and write unit tests for groupBy covering standard usage and empty array edge cases.",
+            "Run the test suite to ensure all tests pass."
+          ],
+          "coding_instructions": "Implement `groupBy(items, key)` in `arrays.js` such that it groups an array of objects by the given property name/key into an object of arrays. Handle empty arrays by returning an empty object `{}`. Write comprehensive unit tests in `arrays.test.js` matching the requirement and verify they all pass."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79",
+        "coding": {
+          "output": "I have successfully implemented the `groupBy(items, key)` function in `arrays.js` and added corresponding unit tests in `arrays.test.js`.\n\n### Changes Summary:\n- **`arrays.js`**: Created and exported `groupBy(items, key)` to group an array of objects by the specified property key, returning an object of arrays (or `{}` for empty inputs).\n- **`arrays.test.js`**: Created unit tests covering standard grouping as well as empty array edge cases.\n- **Verification**: Ran the test suite via `node --test`, confirming that all tests pass successfully.\n\nI have verified `arrays.test.js` successfully using `node --test arrays.test.js`, and all tests passed.",
+          "changes": [
+            {
+              "path": "arrays.js",
+              "content": "function groupBy(items, key) {\n  if (!Array.isArray(items)) {\n    return {};\n  }\n  const result = {};\n  for (const item of items) {\n    const groupKey = item[key];\n    if (!result[groupKey]) {\n      result[groupKey] = [];\n    }\n    result[groupKey].push(item);\n  }\n  return result;\n}\n\nmodule.exports = { groupBy };\n"
+            },
+            {
+              "path": "arrays.test.js",
+              "content": "const test = require('node:test');\nconst assert = require('node:assert');\nconst { groupBy } = require('./arrays.js');\n\ntest('groupBy standard usage', () => {\n  const items = [\n    { t: 'a', n: 1 },\n    { t: 'b', n: 2 },\n    { t: 'a', n: 3 }\n  ];\n  const grouped = groupBy(items, 't');\n  assert.deepStrictEqual(grouped, {\n    a: [\n      { t: 'a', n: 1 },\n      { t: 'a', n: 3 }\n    ],\n    b: [\n      { t: 'b', n: 2 }\n    ]\n  });\n});\n\ntest('groupBy empty array', () => {\n  const grouped = groupBy([], 't');\n  assert.deepStrictEqual(grouped, {});\n});\n"
+            }
+          ],
+          "deleted": []
+        },
+        "testing": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 8,
+          "passed": 8,
+          "failed": 0,
+          "error_details": null,
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ],
+          "stdout": "[root]\n\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: groupBy standard usage\nok 1 - groupBy standard usage\n  ---\n  duration_ms: 3.4951\n  type: 'test'\n  ...\n# Subtest: groupBy empty array\nok 2 - groupBy empty array\n  ---\n  duration_ms: 0.5922\n  type: 'test'\n  ...\n# Subtest: add returns the sum\nok 3 - add returns the sum\n  ---\n  duration_ms: 1.5372\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 4 - subtract returns the difference\n  ---\n  duration_ms: 0.2771\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 5 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.3638\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 6 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.2198\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 7 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 0.4043\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 8 - divide throws an error on division by zero\n  ---\n  duration_ms: 1.0266\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 176.4002\n",
+          "stderr": "",
+          "exit_code": 0,
+          "test_runs": [
+            {
+              "package": "root",
+              "command": "npm test --ignore-scripts",
+              "stdout": "\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: groupBy standard usage\nok 1 - groupBy standard usage\n  ---\n  duration_ms: 3.4951\n  type: 'test'\n  ...\n# Subtest: groupBy empty array\nok 2 - groupBy empty array\n  ---\n  duration_ms: 0.5922\n  type: 'test'\n  ...\n# Subtest: add returns the sum\nok 3 - add returns the sum\n  ---\n  duration_ms: 1.5372\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 4 - subtract returns the difference\n  ---\n  duration_ms: 0.2771\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 5 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.3638\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 6 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.2198\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 7 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 0.4043\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 8 - divide throws an error on division by zero\n  ---\n  duration_ms: 1.0266\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 176.4002\n",
+              "stderr": "",
+              "test_status": "passed",
+              "exit_code": 0,
+              "total_tests": 8,
+              "passed": 8,
+              "failed": 0,
+              "error_details": null
+            },
+            {
+              "package": "backend",
+              "test_status": "not_run",
+              "error_details": "No test script is configured."
+            }
+          ]
+        },
+        "quality": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": {
+            "count": 0,
+            "issues": []
+          },
+          "vulnerabilities": {
+            "count": 0,
+            "issues": []
+          },
+          "code_smells": {
+            "count": 0,
+            "issues": []
+          },
+          "maintainability_issues": 0,
+          "quality_gate": {
+            "status": "OK",
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_coverage",
+                "status": "OK",
+                "actual": "96.6",
+                "threshold": "80"
+              },
+              {
+                "metric": "new_duplicated_lines_density",
+                "status": "OK",
+                "actual": "0.0",
+                "threshold": "3"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ]
+          },
+          "error_details": null
+        },
+        "pr": {
+          "success": true,
+          "branch": "devnight/issue-13",
+          "base": "main",
+          "commit": "0050f1823489af63d8daa7f0e175117203fdbcd6",
+          "pull_request": {
+            "number": 14,
+            "title": "Issue #13: Add groupBy function",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/14"
+          }
+        }
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 5,
+          "selected_issue": {
+            "number": 13,
+            "title": "Add groupBy function",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/13"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Implement a groupBy utility function in arrays.js with corresponding unit tests in arrays.test.js.",
+          "suggested_solution": "Create `arrays.js` containing a `groupBy(items, key)` function that iterates over the input array and groups objects into an object based on the specified key. Create `arrays.test.js` to test various scenarios including normal grouping and empty arrays.",
+          "implementation_steps": [
+            "Create arrays.js and implement the groupBy(items, key) function.",
+            "Create arrays.test.js and write unit tests for groupBy covering standard usage and empty array edge cases.",
+            "Run the test suite to ensure all tests pass."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "Implement `groupBy(items, key)` in `arrays.js` such that it groups an array of objects by the given property name/key into an object of arrays. Handle empty arrays by returning an empty object `{}`. Write comprehensive unit tests in `arrays.test.js` matching the requirement and verify they all pass."
+        },
+        "coding_agent": {
+          "success": true,
+          "result": "I have successfully implemented the `groupBy(items, key)` function in `arrays.js` and added corresponding unit tests in `arrays.test.js`.\n\n### Changes Summary:\n- **`arrays.js`**: Created and exported `groupBy(items, key)` to group an array of objects by the specified property key, returning an object of arrays (or `{}` for empty inputs).\n- **`arrays.test.js`**: Created unit tests covering standard grouping as well as empty array edge cases.\n- **Verification**: Ran the test suite via `node --test`, confirming that all tests pass successfully.\n\nI have verified `arrays.test.js` successfully using `node --test arrays.test.js`, and all tests passed.",
+          "changed_files": [
+            "arrays.js",
+            "arrays.test.js"
+          ],
+          "deleted_files": []
+        },
+        "testing_agent": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 8,
+          "passed": 8,
+          "failed": 0,
+          "exit_code": 0,
+          "error_details": "",
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ]
+        },
+        "quality_agent": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": 0,
+          "vulnerabilities": 0,
+          "code_smells": 0,
+          "maintainability_issues": 0,
+          "quality_gate": "OK",
+          "error_details": ""
+        },
+        "pr_agent": {
+          "success": true,
+          "branch": "devnight/issue-13",
+          "base": "main",
+          "commit": "0050f1823489af63d8daa7f0e175117203fdbcd6",
+          "pull_request": {
+            "number": 14,
+            "title": "Issue #13: Add groupBy function",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/14"
+          }
+        },
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "complete",
+          "generated_at": "2026-12-23T11:29:31.633Z",
+          "summary": {
+            "total_issues_processed": 5,
+            "issues_analyzed": 1,
+            "code_changes_completed": 1,
+            "tests": {
+              "status": "passed",
+              "total": 8,
+              "passed": 8,
+              "failed": 0
+            },
+            "code_quality": {
+              "status": "completed",
+              "bugs": 0,
+              "vulnerabilities": 0,
+              "code_smells": 0,
+              "maintainability_issues": 0,
+              "quality_gate": "OK"
+            },
+            "pull_requests_created": 1
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "completed",
+            "testing_agent": "passed",
+            "quality_agent": "completed",
+            "pr_agent": "completed"
+          },
+          "pull_requests": [
+            {
+              "number": 14,
+              "title": "Issue #13: Add groupBy function",
+              "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/14"
+            }
+          ],
+          "failed_tasks": [],
+          "missing_results": []
+        }
+      }
+    },
+    {
+      "number": 12,
+      "status": "pr_ready",
+      "step": 6,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Implement a `daysBetween(a, b)` date utility function in `dates.js` for \"YYYY-MM-DD\" formatted strings, along with corresponding unit tests in `dates.test.js`.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Create a `dates.js` module containing the `daysBetween(a, b)` function. Parse the input strings as dates, validate them, calculate the absolute or directional difference in days (e.g., between \"2026-01-01\" and \"2026-01-31\" returning 30, and \"2028-02-28\" to \"2028-03-01\" accounting for leap years returning 2), throw an Error for invalid dates, and create comprehensive tests in `dates.test.js`.",
+          "implementation_steps": [
+            "Create dates.js and implement the daysBetween(a, b) function with date validation and day calculation logic.",
+            "Create dates.test.js to test valid date differences, leap year handling, and error throwing for invalid dates.",
+            "Run the test suite to ensure all tests pass successfully."
+          ],
+          "coding_instructions": "Implement `daysBetween(a, b)` in `dates.js` to accept two \"YYYY-MM-DD\" strings, validate that both strings represent valid calendar dates (throwing an `Error` otherwise), and return the number of days between them. Add corresponding unit tests in `dates.test.js` covering valid cases, leap years, and invalid date error handling. Ensure all tests pass."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79",
+        "coding": {
+          "output": "I have implemented the `daysBetween` date function in `dates.js` along with comprehensive unit tests in `dates.test.js` covering valid date differences, leap year handling, and error throwing for invalid dates and invalid date string formats. All tests pass successfully.",
+          "changes": [
+            {
+              "path": "dates.js",
+              "content": "function parseDate(str) {\n    if (typeof str !== \"string\") {\n        throw new Error(\"Invalid date format\");\n    }\n    const match = str.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);\n    if (!match) {\n        throw new Error(\"Invalid date format\");\n    }\n    const year = parseInt(match[1], 10);\n    const month = parseInt(match[2], 10);\n    const day = parseInt(match[3], 10);\n\n    const date = new Date(Date.UTC(year, month - 1, day));\n    if (\n        date.getUTCFullYear() !== year ||\n        date.getUTCMonth() !== month - 1 ||\n        date.getUTCDate() !== day\n    ) {\n        throw new Error(\"Invalid date\");\n    }\n    return date;\n}\n\nfunction daysBetween(a, b) {\n    const dateA = parseDate(a);\n    const dateB = parseDate(b);\n    const diffTime = dateB.getTime() - dateA.getTime();\n    return Math.round(diffTime / (1000 * 60 * 60 * 24));\n}\n\nmodule.exports = {\n    daysBetween,\n};\n"
+            },
+            {
+              "path": "dates.test.js",
+              "content": "const assert = require(\"node:assert/strict\");\nconst test = require(\"node:test\");\nconst { daysBetween } = require(\"./dates\");\n\ntest(\"daysBetween calculates days between dates correctly\", () => {\n    assert.equal(daysBetween(\"2026-01-01\", \"2026-01-31\"), 30);\n});\n\ntest(\"daysBetween handles leap years correctly\", () => {\n    assert.equal(daysBetween(\"2028-02-28\", \"2028-03-01\"), 2);\n});\n\ntest(\"daysBetween returns negative or reversed difference if b is before a\", () => {\n    assert.equal(daysBetween(\"2026-01-31\", \"2026-01-01\"), -30);\n});\n\ntest(\"daysBetween throws error on invalid date string format\", () => {\n    assert.throws(() => {\n        daysBetween(\"2026/01/01\", \"2026-01-31\");\n    });\n    assert.throws(() => {\n        daysBetween(\"2026-01-01\", \"not-a-date\");\n    });\n});\n\ntest(\"daysBetween throws error on invalid calendar dates\", () => {\n    assert.throws(() => {\n        daysBetween(\"2026-02-29\", \"2026-03-01\");\n    });\n    assert.throws(() => {\n        daysBetween(\"2026-01-01\", \"2026-13-01\");\n    });\n});\n"
+            }
+          ],
+          "deleted": []
+        },
+        "testing": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 11,
+          "passed": 11,
+          "failed": 0,
+          "error_details": null,
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ],
+          "stdout": "[root]\n\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 1.595\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 2 - subtract returns the difference\n  ---\n  duration_ms: 0.3219\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 3 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.1964\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 4 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.1745\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 5 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 0.3427\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 6 - divide throws an error on division by zero\n  ---\n  duration_ms: 2.1914\n  type: 'test'\n  ...\n# Subtest: daysBetween calculates days between dates correctly\nok 7 - daysBetween calculates days between dates correctly\n  ---\n  duration_ms: 1.9136\n  type: 'test'\n  ...\n# Subtest: daysBetween handles leap years correctly\nok 8 - daysBetween handles leap years correctly\n  ---\n  duration_ms: 1.4018\n  type: 'test'\n  ...\n# Subtest: daysBetween returns negative or reversed difference if b is before a\nok 9 - daysBetween returns negative or reversed difference if b is before a\n  ---\n  duration_ms: 0.8797\n  type: 'test'\n  ...\n# Subtest: daysBetween throws error on invalid date string format\nok 10 - daysBetween throws error on invalid date string format\n  ---\n  duration_ms: 0.4817\n  type: 'test'\n  ...\n# Subtest: daysBetween throws error on invalid calendar dates\nok 11 - daysBetween throws error on invalid calendar dates\n  ---\n  duration_ms: 0.3133\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 173.9768\n",
+          "stderr": "",
+          "exit_code": 0,
+          "test_runs": [
+            {
+              "package": "root",
+              "command": "npm test --ignore-scripts",
+              "stdout": "\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 1.595\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 2 - subtract returns the difference\n  ---\n  duration_ms: 0.3219\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 3 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.1964\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 4 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.1745\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 5 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 0.3427\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 6 - divide throws an error on division by zero\n  ---\n  duration_ms: 2.1914\n  type: 'test'\n  ...\n# Subtest: daysBetween calculates days between dates correctly\nok 7 - daysBetween calculates days between dates correctly\n  ---\n  duration_ms: 1.9136\n  type: 'test'\n  ...\n# Subtest: daysBetween handles leap years correctly\nok 8 - daysBetween handles leap years correctly\n  ---\n  duration_ms: 1.4018\n  type: 'test'\n  ...\n# Subtest: daysBetween returns negative or reversed difference if b is before a\nok 9 - daysBetween returns negative or reversed difference if b is before a\n  ---\n  duration_ms: 0.8797\n  type: 'test'\n  ...\n# Subtest: daysBetween throws error on invalid date string format\nok 10 - daysBetween throws error on invalid date string format\n  ---\n  duration_ms: 0.4817\n  type: 'test'\n  ...\n# Subtest: daysBetween throws error on invalid calendar dates\nok 11 - daysBetween throws error on invalid calendar dates\n  ---\n  duration_ms: 0.3133\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 173.9768\n",
+              "stderr": "",
+              "test_status": "passed",
+              "exit_code": 0,
+              "total_tests": 11,
+              "passed": 11,
+              "failed": 0,
+              "error_details": null
+            },
+            {
+              "package": "backend",
+              "test_status": "not_run",
+              "error_details": "No test script is configured."
+            }
+          ]
+        },
+        "quality": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": {
+            "count": 0,
+            "issues": []
+          },
+          "vulnerabilities": {
+            "count": 0,
+            "issues": []
+          },
+          "code_smells": {
+            "count": 3,
+            "issues": [
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": 9,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              },
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": 10,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              },
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": 11,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              }
+            ]
+          },
+          "maintainability_issues": 3,
+          "quality_gate": {
+            "status": "OK",
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_coverage",
+                "status": "OK",
+                "actual": "97.6",
+                "threshold": "80"
+              },
+              {
+                "metric": "new_duplicated_lines_density",
+                "status": "OK",
+                "actual": "0.0",
+                "threshold": "3"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ]
+          },
+          "error_details": null
+        },
+        "pr": {
+          "success": true,
+          "branch": "devnight/issue-12",
+          "base": "main",
+          "commit": "ce8d158c34b274c096619ef1968f0cce27970d99",
+          "pull_request": {
+            "number": 15,
+            "title": "Issue #12: Add daysBetween date function",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/15"
+          }
+        }
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 5,
+          "selected_issue": {
+            "number": 12,
+            "title": "Add daysBetween date function",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/12"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Implement a `daysBetween(a, b)` date utility function in `dates.js` for \"YYYY-MM-DD\" formatted strings, along with corresponding unit tests in `dates.test.js`.",
+          "suggested_solution": "Create a `dates.js` module containing the `daysBetween(a, b)` function. Parse the input strings as dates, validate them, calculate the absolute or directional difference in days (e.g., between \"2026-01-01\" and \"2026-01-31\" returning 30, and \"2028-02-28\" to \"2028-03-01\" accounting for leap years returning 2), throw an Error for invalid dates, and create comprehensive tests in `dates.test.js`.",
+          "implementation_steps": [
+            "Create dates.js and implement the daysBetween(a, b) function with date validation and day calculation logic.",
+            "Create dates.test.js to test valid date differences, leap year handling, and error throwing for invalid dates.",
+            "Run the test suite to ensure all tests pass successfully."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "Implement `daysBetween(a, b)` in `dates.js` to accept two \"YYYY-MM-DD\" strings, validate that both strings represent valid calendar dates (throwing an `Error` otherwise), and return the number of days between them. Add corresponding unit tests in `dates.test.js` covering valid cases, leap years, and invalid date error handling. Ensure all tests pass."
+        },
+        "coding_agent": {
+          "success": true,
+          "result": "I have implemented the `daysBetween` date function in `dates.js` along with comprehensive unit tests in `dates.test.js` covering valid date differences, leap year handling, and error throwing for invalid dates and invalid date string formats. All tests pass successfully.",
+          "changed_files": [
+            "dates.js",
+            "dates.test.js"
+          ],
+          "deleted_files": []
+        },
+        "testing_agent": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 11,
+          "passed": 11,
+          "failed": 0,
+          "exit_code": 0,
+          "error_details": "",
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ]
+        },
+        "quality_agent": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": 0,
+          "vulnerabilities": 0,
+          "code_smells": 3,
+          "maintainability_issues": 3,
+          "quality_gate": "OK",
+          "error_details": ""
+        },
+        "pr_agent": {
+          "success": true,
+          "branch": "devnight/issue-12",
+          "base": "main",
+          "commit": "ce8d158c34b274c096619ef1968f0cce27970d99",
+          "pull_request": {
+            "number": 15,
+            "title": "Issue #12: Add daysBetween date function",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/15"
+          }
+        },
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "complete",
+          "generated_at": "2026-12-23T11:32:40.842Z",
+          "summary": {
+            "total_issues_processed": 5,
+            "issues_analyzed": 1,
+            "code_changes_completed": 1,
+            "tests": {
+              "status": "passed",
+              "total": 11,
+              "passed": 11,
+              "failed": 0
+            },
+            "code_quality": {
+              "status": "completed",
+              "bugs": 0,
+              "vulnerabilities": 0,
+              "code_smells": 3,
+              "maintainability_issues": 3,
+              "quality_gate": "OK"
+            },
+            "pull_requests_created": 1
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "completed",
+            "testing_agent": "passed",
+            "quality_agent": "completed",
+            "pr_agent": "completed"
+          },
+          "pull_requests": [
+            {
+              "number": 15,
+              "title": "Issue #12: Add daysBetween date function",
+              "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/15"
+            }
+          ],
+          "failed_tasks": [],
+          "missing_results": []
+        }
+      }
+    },
+    {
+      "number": 11,
+      "status": "pr_ready",
+      "step": 6,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Implement a todo list module (todo.js) with a factory function createTodoList() supporting add, complete, remove, and list operations, along with corresponding unit tests in todo.test.js.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Create todo.js exporting a function `createTodoList()` that maintains an internal state array of todo items (with properties like id, title, and completed status). Implement `add(title)` to validate non-empty titles and push a new item with a unique id, `complete(id)` and `remove(id)` to find and update/delete items by id (throwing an error if not found), and `list()` to return the items. Add comprehensive unit tests in todo.test.js covering all success and error paths.",
+          "implementation_steps": [
+            "Create todo.js and implement the createTodoList factory function with internal state management.",
+            "Implement add(title) method with validation for empty titles, throwing an Error if invalid.",
+            "Implement complete(id) and remove(id) methods, throwing an Error if the id does not exist.",
+            "Implement list() method to return the current items.",
+            "Create todo.test.js with unit tests covering adding, completing, removing, listing, and error conditions (empty titles, unknown IDs).",
+            "Run the test suite to ensure all tests pass."
+          ],
+          "coding_instructions": "Implement `todo.js` containing `createTodoList()` with methods `add(title)`, `complete(id)`, `remove(id)`, and `list()`. Ensure `add(title)` throws an Error for empty titles, and `complete(id)` and `remove(id)` throw an Error for unknown IDs. Create `todo.test.js` to test all functionality and ensure all tests pass successfully."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79",
+        "coding": {
+          "output": "I have implemented the todo list module and its unit tests:\n\n1. **Created `todo.js`**: Implemented `createTodoList()` providing state management and methods `add(title)`, `complete(id)`, `remove(id)`, and `list()`, with input validation throwing an `Error` on empty titles or unknown IDs.\n2. **Created `todo.test.js`**: Added comprehensive unit tests covering all methods, successful operations, and error paths.\n3. **Ran Test Suite**: Verified that all 12 unit tests pass successfully using `node --test`.",
+          "changes": [
+            {
+              "path": "todo.js",
+              "content": "function createTodoList() {\n    let items = [];\n    let nextId = 1;\n\n    return {\n        add(title) {\n            if (!title || typeof title !== \"string\" || title.trim() === \"\") {\n                throw new Error(\"Title cannot be empty\");\n            }\n            const item = {\n                id: nextId++,\n                title: title.trim(),\n                completed: false\n            };\n            items.push(item);\n            return item.id;\n        },\n        complete(id) {\n            const item = items.find(i => i.id === id);\n            if (!item) {\n                throw new Error(\"Item not found\");\n            }\n            item.completed = true;\n        },\n        remove(id) {\n            const index = items.findIndex(i => i.id === id);\n            if (index === -1) {\n                throw new Error(\"Item not found\");\n            }\n            items.splice(index, 1);\n        },\n        list() {\n            return [...items];\n        }\n    };\n}\n\nmodule.exports = { createTodoList };\n"
+            },
+            {
+              "path": "todo.test.js",
+              "content": "const assert = require(\"node:assert/strict\");\nconst test = require(\"node:test\");\nconst { createTodoList } = require(\"./todo\");\n\ntest(\"createTodoList adds items and lists them\", () => {\n    const todo = createTodoList();\n    assert.deepEqual(todo.list(), []);\n\n    const id1 = todo.add(\"First todo\");\n    const id2 = todo.add(\"Second todo\");\n\n    const items = todo.list();\n    assert.equal(items.length, 2);\n    assert.equal(items[0].title, \"First todo\");\n    assert.equal(items[0].completed, false);\n    assert.equal(items[1].title, \"Second todo\");\n    assert.equal(items[1].completed, false);\n});\n\ntest(\"add throws an error on empty or invalid titles\", () => {\n    const todo = createTodoList();\n    assert.throws(() => todo.add(\"\"), {\n        message: \"Title cannot be empty\",\n    });\n    assert.throws(() => todo.add(\"   \"), {\n        message: \"Title cannot be empty\",\n    });\n    assert.throws(() => todo.add(null), {\n        message: \"Title cannot be empty\",\n    });\n});\n\ntest(\"complete marks an item as completed\", () => {\n    const todo = createTodoList();\n    const id = todo.add(\"Task to complete\");\n    todo.complete(id);\n    \n    const items = todo.list();\n    assert.equal(items[0].completed, true);\n});\n\ntest(\"complete throws an error for unknown IDs\", () => {\n    const todo = createTodoList();\n    assert.throws(() => todo.complete(999), {\n        message: \"Item not found\",\n    });\n});\n\ntest(\"remove deletes an item\", () => {\n    const todo = createTodoList();\n    const id = todo.add(\"Task to remove\");\n    assert.equal(todo.list().length, 1);\n\n    todo.remove(id);\n    assert.deepEqual(todo.list(), []);\n});\n\ntest(\"remove throws an error for unknown IDs\", () => {\n    const todo = createTodoList();\n    assert.throws(() => todo.remove(999), {\n        message: \"Item not found\",\n    });\n});\n"
+            }
+          ],
+          "deleted": []
+        },
+        "testing": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 12,
+          "passed": 12,
+          "failed": 0,
+          "error_details": null,
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ],
+          "stdout": "[root]\n\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 1.6106\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 2 - subtract returns the difference\n  ---\n  duration_ms: 0.2579\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 3 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.2039\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 4 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.1825\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 5 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 0.3973\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 6 - divide throws an error on division by zero\n  ---\n  duration_ms: 1.1103\n  type: 'test'\n  ...\n# Subtest: createTodoList adds items and lists them\nok 7 - createTodoList adds items and lists them\n  ---\n  duration_ms: 3.4209\n  type: 'test'\n  ...\n# Subtest: add throws an error on empty or invalid titles\nok 8 - add throws an error on empty or invalid titles\n  ---\n  duration_ms: 0.7603\n  type: 'test'\n  ...\n# Subtest: complete marks an item as completed\nok 9 - complete marks an item as completed\n  ---\n  duration_ms: 0.2584\n  type: 'test'\n  ...\n# Subtest: complete throws an error for unknown IDs\nok 10 - complete throws an error for unknown IDs\n  ---\n  duration_ms: 0.2609\n  type: 'test'\n  ...\n# Subtest: remove deletes an item\nok 11 - remove deletes an item\n  ---\n  duration_ms: 0.5203\n  type: 'test'\n  ...\n# Subtest: remove throws an error for unknown IDs\nok 12 - remove throws an error for unknown IDs\n  ---\n  duration_ms: 0.3171\n  type: 'test'\n  ...\n1..12\n# tests 12\n# suites 0\n# pass 12\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 175.3576\n",
+          "stderr": "",
+          "exit_code": 0,
+          "test_runs": [
+            {
+              "package": "root",
+              "command": "npm test --ignore-scripts",
+              "stdout": "\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 1.6106\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 2 - subtract returns the difference\n  ---\n  duration_ms: 0.2579\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 3 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.2039\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 4 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.1825\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 5 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 0.3973\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 6 - divide throws an error on division by zero\n  ---\n  duration_ms: 1.1103\n  type: 'test'\n  ...\n# Subtest: createTodoList adds items and lists them\nok 7 - createTodoList adds items and lists them\n  ---\n  duration_ms: 3.4209\n  type: 'test'\n  ...\n# Subtest: add throws an error on empty or invalid titles\nok 8 - add throws an error on empty or invalid titles\n  ---\n  duration_ms: 0.7603\n  type: 'test'\n  ...\n# Subtest: complete marks an item as completed\nok 9 - complete marks an item as completed\n  ---\n  duration_ms: 0.2584\n  type: 'test'\n  ...\n# Subtest: complete throws an error for unknown IDs\nok 10 - complete throws an error for unknown IDs\n  ---\n  duration_ms: 0.2609\n  type: 'test'\n  ...\n# Subtest: remove deletes an item\nok 11 - remove deletes an item\n  ---\n  duration_ms: 0.5203\n  type: 'test'\n  ...\n# Subtest: remove throws an error for unknown IDs\nok 12 - remove throws an error for unknown IDs\n  ---\n  duration_ms: 0.3171\n  type: 'test'\n  ...\n1..12\n# tests 12\n# suites 0\n# pass 12\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 175.3576\n",
+              "stderr": "",
+              "test_status": "passed",
+              "exit_code": 0,
+              "total_tests": 12,
+              "passed": 12,
+              "failed": 0,
+              "error_details": null
+            },
+            {
+              "package": "backend",
+              "test_status": "not_run",
+              "error_details": "No test script is configured."
+            }
+          ]
+        },
+        "quality": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": {
+            "count": 0,
+            "issues": []
+          },
+          "vulnerabilities": {
+            "count": 0,
+            "issues": []
+          },
+          "code_smells": {
+            "count": 3,
+            "issues": [
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": null,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              },
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": null,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              },
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": null,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              }
+            ]
+          },
+          "maintainability_issues": 3,
+          "quality_gate": {
+            "status": "OK",
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_coverage",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "80"
+              },
+              {
+                "metric": "new_duplicated_lines_density",
+                "status": "OK",
+                "actual": "0.0",
+                "threshold": "3"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ]
+          },
+          "error_details": null
+        },
+        "pr": {
+          "success": true,
+          "branch": "devnight/issue-11",
+          "base": "main",
+          "commit": "c01aafdea6a4bcd440343e48444ba858b71ba676",
+          "pull_request": {
+            "number": 16,
+            "title": "Issue #11: Add todo list",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/16"
+          }
+        }
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 5,
+          "selected_issue": {
+            "number": 11,
+            "title": "Add todo list",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/11"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Implement a todo list module (todo.js) with a factory function createTodoList() supporting add, complete, remove, and list operations, along with corresponding unit tests in todo.test.js.",
+          "suggested_solution": "Create todo.js exporting a function `createTodoList()` that maintains an internal state array of todo items (with properties like id, title, and completed status). Implement `add(title)` to validate non-empty titles and push a new item with a unique id, `complete(id)` and `remove(id)` to find and update/delete items by id (throwing an error if not found), and `list()` to return the items. Add comprehensive unit tests in todo.test.js covering all success and error paths.",
+          "implementation_steps": [
+            "Create todo.js and implement the createTodoList factory function with internal state management.",
+            "Implement add(title) method with validation for empty titles, throwing an Error if invalid.",
+            "Implement complete(id) and remove(id) methods, throwing an Error if the id does not exist.",
+            "Implement list() method to return the current items.",
+            "Create todo.test.js with unit tests covering adding, completing, removing, listing, and error conditions (empty titles, unknown IDs).",
+            "Run the test suite to ensure all tests pass."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "Implement `todo.js` containing `createTodoList()` with methods `add(title)`, `complete(id)`, `remove(id)`, and `list()`. Ensure `add(title)` throws an Error for empty titles, and `complete(id)` and `remove(id)` throw an Error for unknown IDs. Create `todo.test.js` to test all functionality and ensure all tests pass successfully."
+        },
+        "coding_agent": {
+          "success": true,
+          "result": "I have implemented the todo list module and its unit tests:\n\n1. **Created `todo.js`**: Implemented `createTodoList()` providing state management and methods `add(title)`, `complete(id)`, `remove(id)`, and `list()`, with input validation throwing an `Error` on empty titles or unknown IDs.\n2. **Created `todo.test.js`**: Added comprehensive unit tests covering all methods, successful operations, and error paths.\n3. **Ran Test Suite**: Verified that all 12 unit tests pass successfully using `node --test`.",
+          "changed_files": [
+            "todo.js",
+            "todo.test.js"
+          ],
+          "deleted_files": []
+        },
+        "testing_agent": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 12,
+          "passed": 12,
+          "failed": 0,
+          "exit_code": 0,
+          "error_details": "",
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ]
+        },
+        "quality_agent": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": 0,
+          "vulnerabilities": 0,
+          "code_smells": 3,
+          "maintainability_issues": 3,
+          "quality_gate": "OK",
+          "error_details": ""
+        },
+        "pr_agent": {
+          "success": true,
+          "branch": "devnight/issue-11",
+          "base": "main",
+          "commit": "c01aafdea6a4bcd440343e48444ba858b71ba676",
+          "pull_request": {
+            "number": 16,
+            "title": "Issue #11: Add todo list",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/16"
+          }
+        },
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "complete",
+          "generated_at": "2026-12-23T11:34:37.789Z",
+          "summary": {
+            "total_issues_processed": 5,
+            "issues_analyzed": 1,
+            "code_changes_completed": 1,
+            "tests": {
+              "status": "passed",
+              "total": 12,
+              "passed": 12,
+              "failed": 0
+            },
+            "code_quality": {
+              "status": "completed",
+              "bugs": 0,
+              "vulnerabilities": 0,
+              "code_smells": 3,
+              "maintainability_issues": 3,
+              "quality_gate": "OK"
+            },
+            "pull_requests_created": 1
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "completed",
+            "testing_agent": "passed",
+            "quality_agent": "completed",
+            "pr_agent": "completed"
+          },
+          "pull_requests": [
+            {
+              "number": 16,
+              "title": "Issue #11: Add todo list",
+              "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/16"
+            }
+          ],
+          "failed_tasks": [],
+          "missing_results": []
+        }
+      }
+    },
+    {
+      "number": 10,
+      "status": "pr_ready",
+      "step": 6,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Add an email validation utility function `isValidEmail(email)` in `validate.js` along with its corresponding unit tests in `validate.test.js`.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Create a `validate.js` file exporting an `isValidEmail(email)` function using an appropriate regular expression or validation logic, and create a `validate.test.js` file covering the specified valid and invalid test cases.",
+          "implementation_steps": [
+            "Create validate.js and implement the isValidEmail(email) function.",
+            "Create validate.test.js and add unit tests covering valid (\"a@b.com\") and invalid (\"a@\", \"@b.com\", \"a b@c.com\", \"\") email cases.",
+            "Run the test suite to ensure all tests pass."
+          ],
+          "coding_instructions": "Implement `isValidEmail(email)` in `validate.js` and write the test suite in `validate.test.js` ensuring that 'a@b.com' is valid and 'a@', '@b.com', 'a b@c.com', and '' are invalid. Ensure all tests pass."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79",
+        "coding": {
+          "output": "I have implemented the email validator according to GitHub Issue #10:\n\n1. **Created `validate.js`**: Exported `isValidEmail(email)` using standard regex checks to validate email formats.\n2. **Created `validate.test.js`**: Added unit tests using Node.js built-in test runner covering the valid case (`\"a@b.com\"`) and invalid cases (`\"a@\"`, `\"@b.com\"`, `\"a b@c.com\"`, `\"\"`).\n3. **Ran Tests**: Executed the test suite successfully with all 8 tests passing.",
+          "changes": [
+            {
+              "path": "validate.js",
+              "content": "function isValidEmail(email) {\n  if (typeof email !== 'string') {\n    return false;\n  }\n  // Standard robust regex for email validation\n  const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return emailRegex.test(email);\n}\n\nmodule.exports = {\n  isValidEmail\n};\n"
+            },
+            {
+              "path": "validate.test.js",
+              "content": "const test = require('node:test');\nconst assert = require('node:assert');\nconst { isValidEmail } = require('./validate.js');\n\ntest('isValidEmail valid cases', () => {\n  assert.strictEqual(isValidEmail('a@b.com'), true);\n});\n\ntest('isValidEmail invalid cases', () => {\n  assert.strictEqual(isValidEmail('a@'), false);\n  assert.strictEqual(isValidEmail('@b.com'), false);\n  assert.strictEqual(isValidEmail('a b@c.com'), false);\n  assert.strictEqual(isValidEmail(''), false);\n});\n"
+            }
+          ],
+          "deleted": []
+        },
+        "testing": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 8,
+          "passed": 8,
+          "failed": 0,
+          "error_details": null,
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ],
+          "stdout": "[root]\n\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 1.4468\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 2 - subtract returns the difference\n  ---\n  duration_ms: 0.2469\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 3 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.2\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 4 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.1779\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 5 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 0.3606\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 6 - divide throws an error on division by zero\n  ---\n  duration_ms: 1.1703\n  type: 'test'\n  ...\n# Subtest: isValidEmail valid cases\nok 7 - isValidEmail valid cases\n  ---\n  duration_ms: 1.548\n  type: 'test'\n  ...\n# Subtest: isValidEmail invalid cases\nok 8 - isValidEmail invalid cases\n  ---\n  duration_ms: 0.3332\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 161.8104\n",
+          "stderr": "",
+          "exit_code": 0,
+          "test_runs": [
+            {
+              "package": "root",
+              "command": "npm test --ignore-scripts",
+              "stdout": "\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 1.4468\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 2 - subtract returns the difference\n  ---\n  duration_ms: 0.2469\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 3 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.2\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 4 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.1779\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 5 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 0.3606\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 6 - divide throws an error on division by zero\n  ---\n  duration_ms: 1.1703\n  type: 'test'\n  ...\n# Subtest: isValidEmail valid cases\nok 7 - isValidEmail valid cases\n  ---\n  duration_ms: 1.548\n  type: 'test'\n  ...\n# Subtest: isValidEmail invalid cases\nok 8 - isValidEmail invalid cases\n  ---\n  duration_ms: 0.3332\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 161.8104\n",
+              "stderr": "",
+              "test_status": "passed",
+              "exit_code": 0,
+              "total_tests": 8,
+              "passed": 8,
+              "failed": 0,
+              "error_details": null
+            },
+            {
+              "package": "backend",
+              "test_status": "not_run",
+              "error_details": "No test script is configured."
+            }
+          ]
+        },
+        "quality": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": {
+            "count": 0,
+            "issues": []
+          },
+          "vulnerabilities": {
+            "count": 0,
+            "issues": []
+          },
+          "code_smells": {
+            "count": 4,
+            "issues": [
+              {
+                "rule": "javascript:S8786",
+                "severity": "MAJOR",
+                "component": "validate.js",
+                "line": 6,
+                "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+              },
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": null,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              },
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": null,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              },
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": null,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              }
+            ]
+          },
+          "maintainability_issues": 4,
+          "quality_gate": {
+            "status": "OK",
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_coverage",
+                "status": "OK",
+                "actual": "95.7",
+                "threshold": "80"
+              },
+              {
+                "metric": "new_duplicated_lines_density",
+                "status": "OK",
+                "actual": "0.0",
+                "threshold": "3"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ]
+          },
+          "error_details": null
+        },
+        "pr": {
+          "success": true,
+          "branch": "devnight/issue-10",
+          "base": "main",
+          "commit": "831824e7ac0efb2f4263175dfa2143bc3c41722e",
+          "pull_request": {
+            "number": 17,
+            "title": "Issue #10: Add email validator",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/17"
+          }
+        }
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 5,
+          "selected_issue": {
+            "number": 10,
+            "title": "Add email validator",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/10"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Add an email validation utility function `isValidEmail(email)` in `validate.js` along with its corresponding unit tests in `validate.test.js`.",
+          "suggested_solution": "Create a `validate.js` file exporting an `isValidEmail(email)` function using an appropriate regular expression or validation logic, and create a `validate.test.js` file covering the specified valid and invalid test cases.",
+          "implementation_steps": [
+            "Create validate.js and implement the isValidEmail(email) function.",
+            "Create validate.test.js and add unit tests covering valid (\"a@b.com\") and invalid (\"a@\", \"@b.com\", \"a b@c.com\", \"\") email cases.",
+            "Run the test suite to ensure all tests pass."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "Implement `isValidEmail(email)` in `validate.js` and write the test suite in `validate.test.js` ensuring that 'a@b.com' is valid and 'a@', '@b.com', 'a b@c.com', and '' are invalid. Ensure all tests pass."
+        },
+        "coding_agent": {
+          "success": true,
+          "result": "I have implemented the email validator according to GitHub Issue #10:\n\n1. **Created `validate.js`**: Exported `isValidEmail(email)` using standard regex checks to validate email formats.\n2. **Created `validate.test.js`**: Added unit tests using Node.js built-in test runner covering the valid case (`\"a@b.com\"`) and invalid cases (`\"a@\"`, `\"@b.com\"`, `\"a b@c.com\"`, `\"\"`).\n3. **Ran Tests**: Executed the test suite successfully with all 8 tests passing.",
+          "changed_files": [
+            "validate.js",
+            "validate.test.js"
+          ],
+          "deleted_files": []
+        },
+        "testing_agent": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 8,
+          "passed": 8,
+          "failed": 0,
+          "exit_code": 0,
+          "error_details": "",
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ]
+        },
+        "quality_agent": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": 0,
+          "vulnerabilities": 0,
+          "code_smells": 4,
+          "maintainability_issues": 4,
+          "quality_gate": "OK",
+          "error_details": ""
+        },
+        "pr_agent": {
+          "success": true,
+          "branch": "devnight/issue-10",
+          "base": "main",
+          "commit": "831824e7ac0efb2f4263175dfa2143bc3c41722e",
+          "pull_request": {
+            "number": 17,
+            "title": "Issue #10: Add email validator",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/17"
+          }
+        },
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "complete",
+          "generated_at": "2026-12-23T11:37:29.462Z",
+          "summary": {
+            "total_issues_processed": 5,
+            "issues_analyzed": 1,
+            "code_changes_completed": 1,
+            "tests": {
+              "status": "passed",
+              "total": 8,
+              "passed": 8,
+              "failed": 0
+            },
+            "code_quality": {
+              "status": "completed",
+              "bugs": 0,
+              "vulnerabilities": 0,
+              "code_smells": 4,
+              "maintainability_issues": 4,
+              "quality_gate": "OK"
+            },
+            "pull_requests_created": 1
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "completed",
+            "testing_agent": "passed",
+            "quality_agent": "completed",
+            "pr_agent": "completed"
+          },
+          "pull_requests": [
+            {
+              "number": 17,
+              "title": "Issue #10: Add email validator",
+              "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/17"
+            }
+          ],
+          "failed_tasks": [],
+          "missing_results": []
+        }
+      }
+    },
+    {
+      "number": 9,
+      "status": "pr_ready",
+      "step": 6,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Create strings.js with capitalize(text) and isPalindrome(text) utility functions along with corresponding unit tests in strings.test.js.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Implement `strings.js` containing `capitalize(text)` to capitalize the first letter of each word and `isPalindrome(text)` to check if a string reads the same forwards and backwards ignoring case and spaces. Add unit tests in `strings.test.js` to verify functionality and ensure all tests pass.",
+          "implementation_steps": [
+            "Create strings.js and implement capitalize(text) and isPalindrome(text)",
+            "Create strings.test.js and add unit tests for both functions covering edge cases specified in the issue",
+            "Run the test suite to ensure all tests pass successfully"
+          ],
+          "coding_instructions": "Implement `capitalize(text)` in `strings.js` such that `capitalize(\"hello world\")` returns `\"Hello World\"`. Implement `isPalindrome(text)` such that `isPalindrome(\"Never odd or even\")` returns `true` by ignoring case and spaces. Write comprehensive unit tests in `strings.test.js` and verify that all tests pass."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79",
+        "coding": {
+          "output": "I have successfully implemented the requested string utilities and tests:\n\n1. **Created `strings.js`**:\n   - Implemented `capitalize(text)` to capitalize the first letter of each word (e.g., `capitalize(\"hello world\")` returns `\"Hello World\"`).\n   - Implemented `isPalindrome(text)` to check if a string is a palindrome while ignoring case and spaces/punctuation (e.g., `isPalindrome(\"Never odd or even\")` returns `true`).\n\n2. **Created `strings.test.js`**:\n   - Added comprehensive unit tests covering both functions and their edge cases.\n\n3. **Verified Checks**:\n   - Ran `node --test`, and all 8 tests passed successfully.",
+          "changes": [
+            {
+              "path": "strings.js",
+              "content": "function capitalize(text) {\n    if (!text) return \"\";\n    return text\n        .split(\" \")\n        .map(word => {\n            if (!word) return \"\";\n            return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();\n        })\n        .join(\" \");\n}\n\nfunction isPalindrome(text) {\n    if (!text) return true;\n    const cleaned = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n    const reversed = cleaned.split(\"\").reverse().join(\"\");\n    return cleaned === reversed;\n}\n\nmodule.exports = { capitalize, isPalindrome };\n"
+            },
+            {
+              "path": "strings.test.js",
+              "content": "const assert = require(\"node:assert/strict\");\nconst test = require(\"node:test\");\nconst { capitalize, isPalindrome } = require(\"./strings\");\n\ntest(\"capitalize capitalizes the first letter of each word\", () => {\n    assert.equal(capitalize(\"hello world\"), \"Hello World\");\n    assert.equal(capitalize(\"javascript is awesome\"), \"Javascript Is Awesome\");\n    assert.equal(capitalize(\"\"), \"\");\n});\n\ntest(\"isPalindrome checks if a string reads the same forwards and backwards ignoring case and spaces\", () => {\n    assert.equal(isPalindrome(\"Never odd or even\"), true);\n    assert.equal(isPalindrome(\"racecar\"), true);\n    assert.equal(isPalindrome(\"hello\"), false);\n    assert.equal(isPalindrome(\"A man, a plan, a canal: Panama\"), true);\n});\n"
+            }
+          ],
+          "deleted": []
+        },
+        "testing": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 8,
+          "passed": 8,
+          "failed": 0,
+          "error_details": null,
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ],
+          "stdout": "[root]\n\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 2.7547\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 2 - subtract returns the difference\n  ---\n  duration_ms: 0.5185\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 3 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.493\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 4 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.4298\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 5 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 0.8292\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 6 - divide throws an error on division by zero\n  ---\n  duration_ms: 1.9798\n  type: 'test'\n  ...\n# Subtest: capitalize capitalizes the first letter of each word\nok 7 - capitalize capitalizes the first letter of each word\n  ---\n  duration_ms: 4.1019\n  type: 'test'\n  ...\n# Subtest: isPalindrome checks if a string reads the same forwards and backwards ignoring case and spaces\nok 8 - isPalindrome checks if a string reads the same forwards and backwards ignoring case and spaces\n  ---\n  duration_ms: 0.6977\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 286.9749\n",
+          "stderr": "",
+          "exit_code": 0,
+          "test_runs": [
+            {
+              "package": "root",
+              "command": "npm test --ignore-scripts",
+              "stdout": "\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 2.7547\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 2 - subtract returns the difference\n  ---\n  duration_ms: 0.5185\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 3 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.493\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 4 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.4298\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 5 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 0.8292\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 6 - divide throws an error on division by zero\n  ---\n  duration_ms: 1.9798\n  type: 'test'\n  ...\n# Subtest: capitalize capitalizes the first letter of each word\nok 7 - capitalize capitalizes the first letter of each word\n  ---\n  duration_ms: 4.1019\n  type: 'test'\n  ...\n# Subtest: isPalindrome checks if a string reads the same forwards and backwards ignoring case and spaces\nok 8 - isPalindrome checks if a string reads the same forwards and backwards ignoring case and spaces\n  ---\n  duration_ms: 0.6977\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 286.9749\n",
+              "stderr": "",
+              "test_status": "passed",
+              "exit_code": 0,
+              "total_tests": 8,
+              "passed": 8,
+              "failed": 0,
+              "error_details": null
+            },
+            {
+              "package": "backend",
+              "test_status": "not_run",
+              "error_details": "No test script is configured."
+            }
+          ]
+        },
+        "quality": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": {
+            "count": 0,
+            "issues": []
+          },
+          "vulnerabilities": {
+            "count": 0,
+            "issues": []
+          },
+          "code_smells": {
+            "count": 4,
+            "issues": [
+              {
+                "rule": "javascript:S8786",
+                "severity": "MAJOR",
+                "component": "validate.js",
+                "line": null,
+                "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+              },
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": null,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              },
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": null,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              },
+              {
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "dates.js",
+                "line": null,
+                "message": "Prefer `Number.parseInt` over `parseInt`."
+              }
+            ]
+          },
+          "maintainability_issues": 4,
+          "quality_gate": {
+            "status": "OK",
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_coverage",
+                "status": "OK",
+                "actual": "97.6",
+                "threshold": "80"
+              },
+              {
+                "metric": "new_duplicated_lines_density",
+                "status": "OK",
+                "actual": "0.0",
+                "threshold": "3"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ]
+          },
+          "error_details": null
+        },
+        "pr": {
+          "success": true,
+          "branch": "devnight/issue-9",
+          "base": "main",
+          "commit": "922922ec0c7ea336d7061297b5af18c88a53c631",
+          "pull_request": {
+            "number": 18,
+            "title": "Issue #9: Add string utilities",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/18"
+          }
+        }
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 5,
+          "selected_issue": {
+            "number": 9,
+            "title": "Add string utilities",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/9"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Create strings.js with capitalize(text) and isPalindrome(text) utility functions along with corresponding unit tests in strings.test.js.",
+          "suggested_solution": "Implement `strings.js` containing `capitalize(text)` to capitalize the first letter of each word and `isPalindrome(text)` to check if a string reads the same forwards and backwards ignoring case and spaces. Add unit tests in `strings.test.js` to verify functionality and ensure all tests pass.",
+          "implementation_steps": [
+            "Create strings.js and implement capitalize(text) and isPalindrome(text)",
+            "Create strings.test.js and add unit tests for both functions covering edge cases specified in the issue",
+            "Run the test suite to ensure all tests pass successfully"
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "Implement `capitalize(text)` in `strings.js` such that `capitalize(\"hello world\")` returns `\"Hello World\"`. Implement `isPalindrome(text)` such that `isPalindrome(\"Never odd or even\")` returns `true` by ignoring case and spaces. Write comprehensive unit tests in `strings.test.js` and verify that all tests pass."
+        },
+        "coding_agent": {
+          "success": true,
+          "result": "I have successfully implemented the requested string utilities and tests:\n\n1. **Created `strings.js`**:\n   - Implemented `capitalize(text)` to capitalize the first letter of each word (e.g., `capitalize(\"hello world\")` returns `\"Hello World\"`).\n   - Implemented `isPalindrome(text)` to check if a string is a palindrome while ignoring case and spaces/punctuation (e.g., `isPalindrome(\"Never odd or even\")` returns `true`).\n\n2. **Created `strings.test.js`**:\n   - Added comprehensive unit tests covering both functions and their edge cases.\n\n3. **Verified Checks**:\n   - Ran `node --test`, and all 8 tests passed successfully.",
+          "changed_files": [
+            "strings.js",
+            "strings.test.js"
+          ],
+          "deleted_files": []
+        },
+        "testing_agent": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 8,
+          "passed": 8,
+          "failed": 0,
+          "exit_code": 0,
+          "error_details": "",
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ]
+        },
+        "quality_agent": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": 0,
+          "vulnerabilities": 0,
+          "code_smells": 4,
+          "maintainability_issues": 4,
+          "quality_gate": "OK",
+          "error_details": ""
+        },
+        "pr_agent": {
+          "success": true,
+          "branch": "devnight/issue-9",
+          "base": "main",
+          "commit": "922922ec0c7ea336d7061297b5af18c88a53c631",
+          "pull_request": {
+            "number": 18,
+            "title": "Issue #9: Add string utilities",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/18"
+          }
+        },
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "complete",
+          "generated_at": "2026-12-23T11:40:19.396Z",
+          "summary": {
+            "total_issues_processed": 5,
+            "issues_analyzed": 1,
+            "code_changes_completed": 1,
+            "tests": {
+              "status": "passed",
+              "total": 8,
+              "passed": 8,
+              "failed": 0
+            },
+            "code_quality": {
+              "status": "completed",
+              "bugs": 0,
+              "vulnerabilities": 0,
+              "code_smells": 4,
+              "maintainability_issues": 4,
+              "quality_gate": "OK"
+            },
+            "pull_requests_created": 1
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "completed",
+            "testing_agent": "passed",
+            "quality_agent": "completed",
+            "pr_agent": "completed"
+          },
+          "pull_requests": [
+            {
+              "number": 18,
+              "title": "Issue #9: Add string utilities",
+              "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/18"
+            }
+          ],
+          "failed_tasks": [],
+          "missing_results": []
+        }
+      }
+    }
+  ],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T11:40:19.946Z",
+  "endedAt": "2026-12-23T11:40:19.946Z"
+}

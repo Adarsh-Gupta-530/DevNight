@@ -1,0 +1,149 @@
+{
+  "id": "20261223143225-83c15b1e",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "running",
+  "startedAt": "2026-12-23T14:32:25.035Z",
+  "deadline": "2026-12-23T22:32:25.035Z",
+  "requested": [],
+  "watch": false,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 56,
+      "status": "failed",
+      "step": 3,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Create strings.js with capitalize(text) and isPalindrome(text) utility functions and add corresponding unit tests in strings.test.js.",
+          "priority": "Low",
+          "difficulty": "Easy",
+          "suggested_solution": "Create strings.js exporting capitalize(text) and isPalindrome(text). In capitalize(text), capitalize the first letter of each word. In isPalindrome(text), remove spaces, normalize case, and check if the string reads the same forwards and backwards. Create strings.test.js with test cases for both functions.",
+          "implementation_steps": [
+            "Create strings.js.",
+            "Implement and export capitalize(text) to transform words to capitalized format (e.g., 'hello world' to 'Hello World').",
+            "Implement and export isPalindrome(text) to check for palindromes while ignoring case and spaces (e.g., 'Never odd or even' returns true).",
+            "Create strings.test.js.",
+            "Write unit tests in strings.test.js for capitalize and isPalindrome including the specified example test cases.",
+            "Run tests and ensure all pass."
+          ],
+          "coding_instructions": "1. Create a file named strings.js.\n2. Implement capitalize(text) which takes a string and returns it with words capitalized (e.g., capitalize(\"hello world\") returns \"Hello World\").\n3. Implement isPalindrome(text) which returns a boolean indicating if text is a palindrome, ignoring case and spaces (e.g., isPalindrome(\"Never odd or even\") returns true).\n4. Export both functions from strings.js.\n5. Create a test file named strings.test.js.\n6. Add test suites for capitalize and isPalindrome using the requirements and examples provided.\n7. Ensure all tests in strings.test.js pass."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79"
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 3,
+          "selected_issue": {
+            "number": 56,
+            "title": "add string utilities",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/56"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Create strings.js with capitalize(text) and isPalindrome(text) utility functions and add corresponding unit tests in strings.test.js.",
+          "suggested_solution": "Create strings.js exporting capitalize(text) and isPalindrome(text). In capitalize(text), capitalize the first letter of each word. In isPalindrome(text), remove spaces, normalize case, and check if the string reads the same forwards and backwards. Create strings.test.js with test cases for both functions.",
+          "implementation_steps": [
+            "Create strings.js.",
+            "Implement and export capitalize(text) to transform words to capitalized format (e.g., 'hello world' to 'Hello World').",
+            "Implement and export isPalindrome(text) to check for palindromes while ignoring case and spaces (e.g., 'Never odd or even' returns true).",
+            "Create strings.test.js.",
+            "Write unit tests in strings.test.js for capitalize and isPalindrome including the specified example test cases.",
+            "Run tests and ensure all pass."
+          ],
+          "priority": "Low",
+          "difficulty": "Easy",
+          "coding_instructions": "1. Create a file named strings.js.\n2. Implement capitalize(text) which takes a string and returns it with words capitalized (e.g., capitalize(\"hello world\") returns \"Hello World\").\n3. Implement isPalindrome(text) which returns a boolean indicating if text is a palindrome, ignoring case and spaces (e.g., isPalindrome(\"Never odd or even\") returns true).\n4. Export both functions from strings.js.\n5. Create a test file named strings.test.js.\n6. Add test suites for capitalize and isPalindrome using the requirements and examples provided.\n7. Ensure all tests in strings.test.js pass."
+        },
+        "coding_agent": {
+          "success": false,
+          "error_details": "Tirion exited with code 1. tirion: session sess_7c65d825b3f74a29\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npm test` still fails, continue it in the session with `tirion --resume sess_7c65d825b3f74a29`"
+        },
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T14:43:10.323Z",
+          "summary": {
+            "total_issues_processed": 3,
+            "issues_analyzed": 1,
+            "code_changes_completed": 0,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "failed",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "coding_agent",
+              "reason": "Tirion exited with code 1. tirion: session sess_7c65d825b3f74a29\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npm test` still fails, continue it in the session with `tirion --resume sess_7c65d825b3f74a29`",
+              "issue_number": 56
+            }
+          ],
+          "missing_results": [
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "coding_agent",
+      "reason": "Tirion exited with code 1. tirion: session sess_7c65d825b3f74a29\nwarning: stopped early because the model did not produce a usable result after retrying. Completion recovery stopped: the check still fails after one request, with no file changed since. The check `shell: npm test` still fails, continue it in the session with `tirion --resume sess_7c65d825b3f74a29`"
+    },
+    {
+      "number": 11,
+      "status": "running",
+      "step": 3,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Implement a Todo list module with functional requirements including adding, completing, removing, and listing tasks, along with validation for input and IDs.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Create a closure-based or class-based module in 'todo.js' that maintains an internal array of todo objects. Each object should contain a unique identifier, the title, and a completed status. Implement validation to throw Errors when a title is empty or an ID does not exist in the array.",
+          "implementation_steps": [
+            "Create 'todo.js' with a factory function 'createTodoList()'.",
+            "Implement internal state management for tasks (e.g., an array of objects).",
+            "Implement 'add(title)' with validation to throw an Error if title is empty.",
+            "Implement 'complete(id)' and 'remove(id)' with validation to throw an Error if the id is not found.",
+            "Implement 'list()' to return the current array of tasks.",
+            "Create 'todo.test.js' using a standard testing framework (e.g., Jest) to cover all functional requirements and edge cases."
+          ],
+          "coding_instructions": "Implement the todo.js module using clean JavaScript. Ensure 'add' generates a unique ID for each item. Ensure 'complete' and 'remove' strictly check for the existence of the ID before modification. In todo.test.js, include test cases for successful operations and scenarios where errors are expected (e.g., using toThrow). Use descriptive test names."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79"
+      }
+    },
+    {
+      "number": 10,
+      "status": "queued",
+      "step": 1,
+      "interrupted": 0,
+      "checkpoints": {}
+    }
+  ],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T14:43:17.959Z"
+}

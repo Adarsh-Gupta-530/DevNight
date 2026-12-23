@@ -1,0 +1,23 @@
+{
+  "id": "20261223093900-5d7f7a36",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "failed",
+  "startedAt": "2026-12-23T09:39:00.370Z",
+  "deadline": "2026-12-23T17:39:00.370Z",
+  "requested": [],
+  "watch": false,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 2,
+      "status": "running",
+      "step": 1,
+      "interrupted": 0,
+      "checkpoints": {}
+    }
+  ],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T09:39:01.824Z",
+  "error": "EPERM: operation not permitted, rename 'C:\\Users\\HP\\OneDrive\\Desktop\\DevNight2\\runs\\20261223093900-5d7f7a36\\state.json.tmp' -> 'C:\\Users\\HP\\OneDrive\\Desktop\\DevNight2\\runs\\20261223093900-5d7f7a36\\state.json'",
+  "endedAt": "2026-12-23T09:39:01.824Z"
+}

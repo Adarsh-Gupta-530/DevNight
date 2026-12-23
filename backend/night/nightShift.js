@@ -33,7 +33,7 @@ function createNightShift({ store, agents, runOmega, onEvent = () => {}, pollMs 
     }
 
     // Wraps each agent so finished steps are saved, and skipped when the session resumes.
-    function checkpointed(state, item) {
+    function checkpointed(state, item, signal) {
         const saved = item.checkpoints;
         const step = async (name, run, keep) => {
             item.step = STEPS.indexOf(name) + 1;
@@ -64,7 +64,7 @@ function createNightShift({ store, agents, runOmega, onEvent = () => {}, pollMs 
                     return saved.coding.output;
                 }
                 record(state, `Issue #${item.number}: coding started (step 3 of 6)`, { issue: item.number });
-                return agents.codeIssue(issue, analysis, root);
+                return agents.codeIssue(issue, analysis, root, { signal });
             },
             onCheckpoint: async (name, data) => {
                 saved[name] = data;
@@ -78,11 +78,11 @@ function createNightShift({ store, agents, runOmega, onEvent = () => {}, pollMs 
         };
     }
 
-    async function processIssue(state, item) {
+    async function processIssue(state, item, signal) {
         item.status = "running";
         record(state, `Issue #${item.number}: picked up`, { issue: item.number });
         try {
-            const result = await runOmega({ issueNumber: item.number }, checkpointed(state, item));
+            const result = await runOmega({ issueNumber: item.number }, checkpointed(state, item, signal));
             item.result = result.execution_results;
             if (result.overall_status === "completed") {
                 item.status = "pr_ready";
@@ -118,7 +118,7 @@ function createNightShift({ store, agents, runOmega, onEvent = () => {}, pollMs 
             while (!control.stop && !expired()) {
                 const item = state.issues.find(entry => ["running", "queued"].includes(entry.status));
                 if (item) {
-                    await processIssue(state, item);
+                    await processIssue(state, item, control.abortController.signal);
                     continue;
                 }
                 if (!state.watch) break;
@@ -145,7 +145,7 @@ function createNightShift({ store, agents, runOmega, onEvent = () => {}, pollMs 
     }
 
     function run(state) {
-        active = { state, stop: false, wake: null };
+        active = { state, stop: false, wake: null, abortController: new AbortController() };
         active.done = loop(active);
         return active.done;
     }
@@ -198,8 +198,9 @@ function createNightShift({ store, agents, runOmega, onEvent = () => {}, pollMs 
         stop() {
             if (!active) return false;
             active.stop = true;
+            if (active.abortController) active.abortController.abort();
             if (active.wake) active.wake();
-            record(active.state, "Stop requested; finishing the current issue first");
+            record(active.state, "Stop requested; cancelling current task");
             return true;
         },
         idle: () => (active ? active.done : Promise.resolve()),

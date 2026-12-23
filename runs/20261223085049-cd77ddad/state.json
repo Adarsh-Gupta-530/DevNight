@@ -1,0 +1,115 @@
+{
+  "id": "20261223085049-cd77ddad",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "completed",
+  "startedAt": "2026-12-23T08:50:49.620Z",
+  "deadline": "2026-12-23T16:50:49.620Z",
+  "requested": [],
+  "watch": false,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 1,
+      "status": "failed",
+      "step": 3,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Fix the `add()` function in `calculator.js` which currently incorrectly returns `-1` instead of the expected sum when given inputs `2` and `3`.",
+          "priority": "High",
+          "difficulty": "Easy",
+          "suggested_solution": "Inspect `calculator.js`, locate the `add` function, and correct the operation from subtraction (or whatever is causing `-1`) to addition (`a + b`).",
+          "implementation_steps": [
+            "Open calculator.js",
+            "Locate the add function implementation",
+            "Fix the logic so that it correctly returns the sum of the inputs",
+            "Run the test suite in calculator.test.js to verify all tests pass"
+          ],
+          "coding_instructions": "Modify the `add` function in `calculator.js` to correctly return the sum of its parameters. Ensure that running the tests in `calculator.test.js` passes successfully without any failures."
+        },
+        "baseSha": "3bd29f85693bda4bcb8282add70e0fadde6d263a"
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 1,
+          "selected_issue": {
+            "number": 1,
+            "title": "add() returns the wrong result",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/1"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Fix the `add()` function in `calculator.js` which currently incorrectly returns `-1` instead of the expected sum when given inputs `2` and `3`.",
+          "suggested_solution": "Inspect `calculator.js`, locate the `add` function, and correct the operation from subtraction (or whatever is causing `-1`) to addition (`a + b`).",
+          "implementation_steps": [
+            "Open calculator.js",
+            "Locate the add function implementation",
+            "Fix the logic so that it correctly returns the sum of the inputs",
+            "Run the test suite in calculator.test.js to verify all tests pass"
+          ],
+          "priority": "High",
+          "difficulty": "Easy",
+          "coding_instructions": "Modify the `add` function in `calculator.js` to correctly return the sum of its parameters. Ensure that running the tests in `calculator.test.js` passes successfully without any failures."
+        },
+        "coding_agent": {
+          "success": false,
+          "error_details": "Tirion exited with code 2. error: --writes-in holds an app server's sessions: pass it before app-server, with --prompt-permission-mode"
+        },
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T08:50:56.521Z",
+          "summary": {
+            "total_issues_processed": 1,
+            "issues_analyzed": 1,
+            "code_changes_completed": 0,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "failed",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "coding_agent",
+              "reason": "Tirion exited with code 2. error: --writes-in holds an app server's sessions: pass it before app-server, with --prompt-permission-mode",
+              "issue_number": 1
+            }
+          ],
+          "missing_results": [
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "coding_agent",
+      "reason": "Tirion exited with code 2. error: --writes-in holds an app server's sessions: pass it before app-server, with --prompt-permission-mode"
+    }
+  ],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T08:50:56.543Z",
+  "endedAt": "2026-12-23T08:50:56.543Z"
+}

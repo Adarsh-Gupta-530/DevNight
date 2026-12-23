@@ -1,0 +1,113 @@
+{
+  "id": "20261223084305-b7678eea",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "completed",
+  "startedAt": "2026-12-23T08:43:05.692Z",
+  "deadline": "2026-12-23T16:43:05.692Z",
+  "requested": [],
+  "watch": false,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 1,
+      "status": "failed",
+      "step": 3,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "The `add()` function in `calculator.js` returns -1 instead of 5 for `add(2, 3)`.",
+          "priority": "High",
+          "difficulty": "Easy",
+          "suggested_solution": "Locate the `add` function in `calculator.js` and correct the logic so it correctly performs addition instead of the current operation resulting in -1.",
+          "implementation_steps": [
+            "Open calculator.js and locate the add function.",
+            "Fix the implementation of the add function to return the sum of the two parameters.",
+            "Run the test suite in calculator.test.js to verify all tests pass."
+          ],
+          "coding_instructions": "Modify the `add` function in `calculator.js` to correctly add the two input arguments. Ensure that all tests in `calculator.test.js` pass successfully without regressions."
+        },
+        "baseSha": "3bd29f85693bda4bcb8282add70e0fadde6d263a"
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 1,
+          "selected_issue": {
+            "number": 1,
+            "title": "add() returns the wrong result",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/1"
+          }
+        },
+        "analysis_agent": {
+          "summary": "The `add()` function in `calculator.js` returns -1 instead of 5 for `add(2, 3)`.",
+          "suggested_solution": "Locate the `add` function in `calculator.js` and correct the logic so it correctly performs addition instead of the current operation resulting in -1.",
+          "implementation_steps": [
+            "Open calculator.js and locate the add function.",
+            "Fix the implementation of the add function to return the sum of the two parameters.",
+            "Run the test suite in calculator.test.js to verify all tests pass."
+          ],
+          "priority": "High",
+          "difficulty": "Easy",
+          "coding_instructions": "Modify the `add` function in `calculator.js` to correctly add the two input arguments. Ensure that all tests in `calculator.test.js` pass successfully without regressions."
+        },
+        "coding_agent": {
+          "success": false,
+          "error_details": "Tirion exited with code 2."
+        },
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T08:43:13.063Z",
+          "summary": {
+            "total_issues_processed": 1,
+            "issues_analyzed": 1,
+            "code_changes_completed": 0,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "failed",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "coding_agent",
+              "reason": "Tirion exited with code 2.",
+              "issue_number": 1
+            }
+          ],
+          "missing_results": [
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "coding_agent",
+      "reason": "Tirion exited with code 2."
+    }
+  ],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T08:43:13.082Z",
+  "endedAt": "2026-12-23T08:43:13.082Z"
+}

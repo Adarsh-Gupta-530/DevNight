@@ -1,0 +1,8 @@
+{"time":"2026-12-23T08:50:49.620Z","message":"Night shift started"}
+{"time":"2026-12-23T08:50:51.214Z","message":"1 issue(s) in this session"}
+{"time":"2026-12-23T08:50:51.222Z","message":"Issue #1: picked up","issue":1}
+{"time":"2026-12-23T08:50:51.817Z","message":"Issue #1: analysis started (step 2 of 6)","issue":1}
+{"time":"2026-12-23T08:50:53.487Z","message":"Issue #1: analysis finished","issue":1}
+{"time":"2026-12-23T08:50:55.800Z","message":"Issue #1: coding started (step 3 of 6)","issue":1}
+{"time":"2026-12-23T08:50:56.536Z","message":"Issue #1: failed at coding_agent: Tirion exited with code 2. error: --writes-in holds an app server's sessions: pass it before app-server, with --prompt-permission-mode","issue":1}
+{"time":"2026-12-23T08:50:56.543Z","message":"Night shift completed"}

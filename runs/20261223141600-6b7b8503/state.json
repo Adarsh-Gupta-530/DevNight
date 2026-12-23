@@ -1,0 +1,331 @@
+{
+  "id": "20261223141600-6b7b8503",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "completed",
+  "startedAt": "2026-12-23T14:16:00.825Z",
+  "deadline": "2026-12-23T22:16:00.825Z",
+  "requested": [],
+  "watch": false,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 11,
+      "status": "failed",
+      "step": 3,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Implement a todo list module in todo.js with createTodoList() and comprehensive unit tests in todo.test.js.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Create `todo.js` exporting a `createTodoList()` factory function that manages an internal collection of todo items. Implement methods `add(title)`, `complete(id)`, `remove(id)`, and `list()`. Validate input by throwing an `Error` for empty titles and non-existent IDs. Add unit tests in `todo.test.js` to cover all functionality and error scenarios.",
+          "implementation_steps": [
+            "Create `todo.js` and define the `createTodoList()` factory function.",
+            "Implement internal state storage (e.g., an array or object) and ID generation logic.",
+            "Implement `add(title)` method, throwing an `Error` if `title` is empty.",
+            "Implement `complete(id)` method, throwing an `Error` if `id` is not found.",
+            "Implement `remove(id)` method, throwing an `Error` if `id` is not found.",
+            "Implement `list()` method to return the current list of todos.",
+            "Create `todo.test.js` and write unit tests for each method, including valid cases and error conditions for empty titles and unknown IDs.",
+            "Run the test suite to verify all tests pass."
+          ],
+          "coding_instructions": "1. Create `todo.js` exporting `createTodoList()`.\n2. Inside `createTodoList()`, maintain a list of todo objects (each having an `id`, `title`, and `completed` status).\n3. `add(title)`: Check if `title` is empty (e.g., empty string). If empty, throw an `Error`. Otherwise, assign a unique `id`, store the new todo with `completed: false`, and return the todo item.\n4. `complete(id)`: Find the todo item by `id`. If no todo exists with that `id`, throw an `Error`. Otherwise, set `completed` to `true`.\n5. `remove(id)`: Find the todo item by `id`. If no todo exists with that `id`, throw an `Error`. Otherwise, remove it from the list.\n6. `list()`: Return the current collection of todo items.\n7. Create `todo.test.js` with test cases verifying:\n   - Adding valid todos\n   - Throwing an `Error` when calling `add()` with an empty title\n   - Completing an existing todo\n   - Throwing an `Error` when calling `complete()` with an unknown `id`\n   - Removing an existing todo\n   - Throwing an `Error` when calling `remove()` with an unknown `id`\n   - Listing todos accurately."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79"
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 3,
+          "selected_issue": {
+            "number": 11,
+            "title": "Add todo list",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/11"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Implement a todo list module in todo.js with createTodoList() and comprehensive unit tests in todo.test.js.",
+          "suggested_solution": "Create `todo.js` exporting a `createTodoList()` factory function that manages an internal collection of todo items. Implement methods `add(title)`, `complete(id)`, `remove(id)`, and `list()`. Validate input by throwing an `Error` for empty titles and non-existent IDs. Add unit tests in `todo.test.js` to cover all functionality and error scenarios.",
+          "implementation_steps": [
+            "Create `todo.js` and define the `createTodoList()` factory function.",
+            "Implement internal state storage (e.g., an array or object) and ID generation logic.",
+            "Implement `add(title)` method, throwing an `Error` if `title` is empty.",
+            "Implement `complete(id)` method, throwing an `Error` if `id` is not found.",
+            "Implement `remove(id)` method, throwing an `Error` if `id` is not found.",
+            "Implement `list()` method to return the current list of todos.",
+            "Create `todo.test.js` and write unit tests for each method, including valid cases and error conditions for empty titles and unknown IDs.",
+            "Run the test suite to verify all tests pass."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "1. Create `todo.js` exporting `createTodoList()`.\n2. Inside `createTodoList()`, maintain a list of todo objects (each having an `id`, `title`, and `completed` status).\n3. `add(title)`: Check if `title` is empty (e.g., empty string). If empty, throw an `Error`. Otherwise, assign a unique `id`, store the new todo with `completed: false`, and return the todo item.\n4. `complete(id)`: Find the todo item by `id`. If no todo exists with that `id`, throw an `Error`. Otherwise, set `completed` to `true`.\n5. `remove(id)`: Find the todo item by `id`. If no todo exists with that `id`, throw an `Error`. Otherwise, remove it from the list.\n6. `list()`: Return the current collection of todo items.\n7. Create `todo.test.js` with test cases verifying:\n   - Adding valid todos\n   - Throwing an `Error` when calling `add()` with an empty title\n   - Completing an existing todo\n   - Throwing an `Error` when calling `complete()` with an unknown `id`\n   - Removing an existing todo\n   - Throwing an `Error` when calling `remove()` with an unknown `id`\n   - Listing todos accurately."
+        },
+        "coding_agent": {
+          "success": false,
+          "error_details": "Tirion exited with code 1. n on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 17h42m51.393251081s. · wait for Google's daily reset or ask Google for more quota\n  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_540b21e79322ebbf`, or now on another provider's model with `tirion --resume sess_540b21e79322ebbf --build-provider-profile <profile> --build-base-model <id>`"
+        },
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T14:17:14.429Z",
+          "summary": {
+            "total_issues_processed": 3,
+            "issues_analyzed": 1,
+            "code_changes_completed": 0,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "failed",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "coding_agent",
+              "reason": "Tirion exited with code 1. n on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 17h42m51.393251081s. · wait for Google's daily reset or ask Google for more quota\n  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_540b21e79322ebbf`, or now on another provider's model with `tirion --resume sess_540b21e79322ebbf --build-provider-profile <profile> --build-base-model <id>`",
+              "issue_number": 11
+            }
+          ],
+          "missing_results": [
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "coding_agent",
+      "reason": "Tirion exited with code 1. n on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 17h42m51.393251081s. · wait for Google's daily reset or ask Google for more quota\n  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_540b21e79322ebbf`, or now on another provider's model with `tirion --resume sess_540b21e79322ebbf --build-provider-profile <profile> --build-base-model <id>`"
+    },
+    {
+      "number": 10,
+      "status": "failed",
+      "step": 3,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Create validate.js containing an isValidEmail function and validate.test.js to test email validation cases.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Implement isValidEmail(email) in validate.js using a regex pattern that ensures a non-empty prefix before '@', a non-empty domain with a top-level domain after '@', and no whitespace. Add unit tests in validate.test.js covering all specified valid and invalid email cases.",
+          "implementation_steps": [
+            "Create validate.js.",
+            "Implement and export the isValidEmail(email) function using email validation logic/regex that rejects empty strings, missing user/domain parts, and spaces.",
+            "Create validate.test.js.",
+            "Write unit tests asserting isValidEmail('a@b.com') returns true.",
+            "Write unit tests asserting isValidEmail returns false for 'a@', '@b.com', 'a b@c.com', and ''.",
+            "Run the test suite to verify all tests pass."
+          ],
+          "coding_instructions": "1. Create `validate.js` exporting the function `isValidEmail(email)`.\n2. In `validate.js`, ensure `isValidEmail` returns a boolean indicating whether the input email is valid. It must return `true` for \"a@b.com\" and `false` for \"a@\", \"@b.com\", \"a b@c.com\", and \"\".\n3. Create `validate.test.js` importing `isValidEmail` and test all 5 input cases specified in the issue."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79"
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 3,
+          "selected_issue": {
+            "number": 10,
+            "title": "Add email validator",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/10"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Create validate.js containing an isValidEmail function and validate.test.js to test email validation cases.",
+          "suggested_solution": "Implement isValidEmail(email) in validate.js using a regex pattern that ensures a non-empty prefix before '@', a non-empty domain with a top-level domain after '@', and no whitespace. Add unit tests in validate.test.js covering all specified valid and invalid email cases.",
+          "implementation_steps": [
+            "Create validate.js.",
+            "Implement and export the isValidEmail(email) function using email validation logic/regex that rejects empty strings, missing user/domain parts, and spaces.",
+            "Create validate.test.js.",
+            "Write unit tests asserting isValidEmail('a@b.com') returns true.",
+            "Write unit tests asserting isValidEmail returns false for 'a@', '@b.com', 'a b@c.com', and ''.",
+            "Run the test suite to verify all tests pass."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "1. Create `validate.js` exporting the function `isValidEmail(email)`.\n2. In `validate.js`, ensure `isValidEmail` returns a boolean indicating whether the input email is valid. It must return `true` for \"a@b.com\" and `false` for \"a@\", \"@b.com\", \"a b@c.com\", and \"\".\n3. Create `validate.test.js` importing `isValidEmail` and test all 5 input cases specified in the issue."
+        },
+        "coding_agent": {
+          "success": false,
+          "error_details": "Tirion exited with code 1. on on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 17h42m4.603832884s. · wait for Google's daily reset or ask Google for more quota\n  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_f1ebfa600d0cabd6`, or now on another provider's model with `tirion --resume sess_f1ebfa600d0cabd6 --build-provider-profile <profile> --build-base-model <id>`"
+        },
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T14:17:59.069Z",
+          "summary": {
+            "total_issues_processed": 3,
+            "issues_analyzed": 1,
+            "code_changes_completed": 0,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "failed",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "coding_agent",
+              "reason": "Tirion exited with code 1. on on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 17h42m4.603832884s. · wait for Google's daily reset or ask Google for more quota\n  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_f1ebfa600d0cabd6`, or now on another provider's model with `tirion --resume sess_f1ebfa600d0cabd6 --build-provider-profile <profile> --build-base-model <id>`",
+              "issue_number": 10
+            }
+          ],
+          "missing_results": [
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "coding_agent",
+      "reason": "Tirion exited with code 1. on on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 17h42m4.603832884s. · wait for Google's daily reset or ask Google for more quota\n  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_f1ebfa600d0cabd6`, or now on another provider's model with `tirion --resume sess_f1ebfa600d0cabd6 --build-provider-profile <profile> --build-base-model <id>`"
+    },
+    {
+      "number": 9,
+      "status": "failed",
+      "step": 3,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Create strings.js with capitalize and isPalindrome functions, and add corresponding tests in strings.test.js.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Create strings.js exporting capitalize(text) and isPalindrome(text). Implement capitalize to turn strings like 'hello world' into 'Hello World'. Implement isPalindrome to check if a string is a palindrome while ignoring spaces and case sensitivity. Add tests in strings.test.js to verify the functions work as specified.",
+          "implementation_steps": [
+            "Create strings.js file.",
+            "Implement capitalize(text) function in strings.js to capitalize the first letter of each word.",
+            "Implement isPalindrome(text) function in strings.js to check for palindromes while stripping spaces and ignoring case.",
+            "Export both functions from strings.js.",
+            "Create strings.test.js file and add test cases, including tests for capitalize('hello world') and isPalindrome('Never odd or even').",
+            "Execute the test suite to ensure all tests pass."
+          ],
+          "coding_instructions": "1. Create strings.js.\n2. In strings.js, define and export `capitalize(text)` which converts the first character of each word to uppercase (e.g., 'hello world' becomes 'Hello World').\n3. In strings.js, define and export `isPalindrome(text)` which normalizes the input by removing all spaces and converting it to lowercase before checking if it reads the same forward and backward (e.g., 'Never odd or even' returns true).\n4. Create strings.test.js and write unit tests for both functions covering the required cases.\n5. Ensure all unit tests pass successfully."
+        },
+        "baseSha": "487501313a3fb9a27d9f1fc9356f91cb0eadaa79"
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 3,
+          "selected_issue": {
+            "number": 9,
+            "title": "Add string utilities",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/9"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Create strings.js with capitalize and isPalindrome functions, and add corresponding tests in strings.test.js.",
+          "suggested_solution": "Create strings.js exporting capitalize(text) and isPalindrome(text). Implement capitalize to turn strings like 'hello world' into 'Hello World'. Implement isPalindrome to check if a string is a palindrome while ignoring spaces and case sensitivity. Add tests in strings.test.js to verify the functions work as specified.",
+          "implementation_steps": [
+            "Create strings.js file.",
+            "Implement capitalize(text) function in strings.js to capitalize the first letter of each word.",
+            "Implement isPalindrome(text) function in strings.js to check for palindromes while stripping spaces and ignoring case.",
+            "Export both functions from strings.js.",
+            "Create strings.test.js file and add test cases, including tests for capitalize('hello world') and isPalindrome('Never odd or even').",
+            "Execute the test suite to ensure all tests pass."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "1. Create strings.js.\n2. In strings.js, define and export `capitalize(text)` which converts the first character of each word to uppercase (e.g., 'hello world' becomes 'Hello World').\n3. In strings.js, define and export `isPalindrome(text)` which normalizes the input by removing all spaces and converting it to lowercase before checking if it reads the same forward and backward (e.g., 'Never odd or even' returns true).\n4. Create strings.test.js and write unit tests for both functions covering the required cases.\n5. Ensure all unit tests pass successfully."
+        },
+        "coding_agent": {
+          "success": false,
+          "error_details": "Tirion exited with code 1. n on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 17h41m12.748624181s. · wait for Google's daily reset or ask Google for more quota\n  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_fa87f2012a88733f`, or now on another provider's model with `tirion --resume sess_fa87f2012a88733f --build-provider-profile <profile> --build-base-model <id>`"
+        },
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T14:19:18.622Z",
+          "summary": {
+            "total_issues_processed": 3,
+            "issues_analyzed": 1,
+            "code_changes_completed": 0,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "failed",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "coding_agent",
+              "reason": "Tirion exited with code 1. n on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 17h41m12.748624181s. · wait for Google's daily reset or ask Google for more quota\n  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_fa87f2012a88733f`, or now on another provider's model with `tirion --resume sess_fa87f2012a88733f --build-provider-profile <profile> --build-base-model <id>`",
+              "issue_number": 9
+            }
+          ],
+          "missing_results": [
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "coding_agent",
+      "reason": "Tirion exited with code 1. n on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 17h41m12.748624181s. · wait for Google's daily reset or ask Google for more quota\n  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_fa87f2012a88733f`, or now on another provider's model with `tirion --resume sess_fa87f2012a88733f --build-provider-profile <profile> --build-base-model <id>`"
+    }
+  ],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T14:19:18.663Z",
+  "endedAt": "2026-12-23T14:19:18.663Z"
+}

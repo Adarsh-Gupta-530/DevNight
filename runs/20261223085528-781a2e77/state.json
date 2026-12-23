@@ -1,0 +1,115 @@
+{
+  "id": "20261223085528-781a2e77",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "completed",
+  "startedAt": "2026-12-23T08:55:28.852Z",
+  "deadline": "2026-12-23T16:55:28.852Z",
+  "requested": [],
+  "watch": false,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 1,
+      "status": "failed",
+      "step": 3,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "The add() function in calculator.js returns -1 instead of 5 when given inputs 2 and 3.",
+          "priority": "High",
+          "difficulty": "Easy",
+          "suggested_solution": "Locate the add function in calculator.js and correct the operation from subtraction (or incorrect logic) to addition so that add(2, 3) evaluates to 5.",
+          "implementation_steps": [
+            "Open calculator.js",
+            "Locate the add() function implementation",
+            "Fix the logic to correctly add the two parameters",
+            "Run the test suite in calculator.test.js to verify all tests pass"
+          ],
+          "coding_instructions": "Modify the `add` function in `calculator.js` to ensure it performs the addition operation correctly, and ensure all tests in `calculator.test.js` pass successfully."
+        },
+        "baseSha": "3bd29f85693bda4bcb8282add70e0fadde6d263a"
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 1,
+          "selected_issue": {
+            "number": 1,
+            "title": "add() returns the wrong result",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/1"
+          }
+        },
+        "analysis_agent": {
+          "summary": "The add() function in calculator.js returns -1 instead of 5 when given inputs 2 and 3.",
+          "suggested_solution": "Locate the add function in calculator.js and correct the operation from subtraction (or incorrect logic) to addition so that add(2, 3) evaluates to 5.",
+          "implementation_steps": [
+            "Open calculator.js",
+            "Locate the add() function implementation",
+            "Fix the logic to correctly add the two parameters",
+            "Run the test suite in calculator.test.js to verify all tests pass"
+          ],
+          "priority": "High",
+          "difficulty": "Easy",
+          "coding_instructions": "Modify the `add` function in `calculator.js` to ensure it performs the addition operation correctly, and ensure all tests in `calculator.test.js` pass successfully."
+        },
+        "coding_agent": {
+          "success": false,
+          "error_details": "Tirion exited with code 1. error: no provider is configured\n  cause: choose primary credentials in this Provider profile's Authentication settings\n  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary"
+        },
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T08:55:39.958Z",
+          "summary": {
+            "total_issues_processed": 1,
+            "issues_analyzed": 1,
+            "code_changes_completed": 0,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "failed",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "coding_agent",
+              "reason": "Tirion exited with code 1. error: no provider is configured\n  cause: choose primary credentials in this Provider profile's Authentication settings\n  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary",
+              "issue_number": 1
+            }
+          ],
+          "missing_results": [
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "coding_agent",
+      "reason": "Tirion exited with code 1. error: no provider is configured\n  cause: choose primary credentials in this Provider profile's Authentication settings\n  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary"
+    }
+  ],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T08:55:39.997Z",
+  "endedAt": "2026-12-23T08:55:39.997Z"
+}

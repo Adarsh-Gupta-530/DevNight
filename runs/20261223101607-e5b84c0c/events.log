@@ -1,0 +1,30 @@
+{"time":"2026-12-23T10:16:07.575Z","message":"Night shift started"}
+{"time":"2026-12-23T10:16:10.243Z","message":"2 issue(s) in this session"}
+{"time":"2026-12-23T10:16:10.252Z","message":"Issue #5: picked up","issue":5}
+{"time":"2026-12-23T10:16:11.059Z","message":"Issue #5: analysis started (step 2 of 6)","issue":5}
+{"time":"2026-12-23T10:16:13.421Z","message":"Issue #5: analysis finished","issue":5}
+{"time":"2026-12-23T10:16:17.136Z","message":"Issue #5: coding started (step 3 of 6)","issue":5}
+{"time":"2026-12-23T10:16:41.397Z","message":"Issue #5: coding saved","issue":5}
+{"time":"2026-12-23T10:16:41.409Z","message":"Issue #5: testing started (step 4 of 6)","issue":5}
+{"time":"2026-12-23T10:16:43.382Z","message":"Issue #5: testing finished","issue":5}
+{"time":"2026-12-23T10:16:43.391Z","message":"Issue #5: quality started (step 5 of 6)","issue":5}
+{"time":"2026-12-23T10:18:25.601Z","message":"Issue #5: quality finished","issue":5}
+{"time":"2026-12-23T10:18:25.627Z","message":"Issue #5: pr started (step 6 of 6)","issue":5}
+{"time":"2026-12-23T10:18:30.794Z","message":"Issue #5: failed at pr_agent: Branch \"devnight/issue-5\" already exists with different changes.","issue":5}
+{"time":"2026-12-23T10:18:30.803Z","message":"Issue #2: picked up","issue":2}
+{"time":"2026-12-23T10:18:31.674Z","message":"Issue #2: analysis started (step 2 of 6)","issue":2}
+{"time":"2026-12-23T10:18:34.304Z","message":"Issue #2: analysis finished","issue":2}
+{"time":"2026-12-23T10:18:38.088Z","message":"Issue #2: coding started (step 3 of 6)","issue":2}
+{"time":"2026-12-23T10:19:33.591Z","message":"Issue #2: coding saved","issue":2}
+{"time":"2026-12-23T10:19:33.600Z","message":"Issue #2: testing started (step 4 of 6)","issue":2}
+{"time":"2026-12-23T10:19:35.614Z","message":"Issue #2: testing finished","issue":2}
+{"time":"2026-12-23T10:19:35.622Z","message":"Issue #2: quality started (step 5 of 6)","issue":2}
+{"time":"2026-12-23T10:21:21.495Z","message":"Issue #2: quality finished","issue":2}
+{"time":"2026-12-23T10:21:21.522Z","message":"Issue #2: pr started (step 6 of 6)","issue":2}
+{"time":"2026-12-23T10:21:28.827Z","message":"Issue #2: pr finished","issue":2}
+{"time":"2026-12-23T10:21:29.276Z","message":"Issue #2: pull request is ready for review","issue":2}
+{"time":"2026-12-23T10:21:29.299Z","message":"Idle: waiting for new issues"}
+{"time":"2026-12-23T11:15:34.723Z","message":"2 issue(s) in this session"}
+{"time":"2026-12-23T11:15:34.865Z","message":"Idle: waiting for new issues"}
+{"time":"2026-12-23T11:17:33.416Z","message":"Stop requested; finishing the current issue first"}
+{"time":"2026-12-23T11:17:33.428Z","message":"Night shift stopped"}

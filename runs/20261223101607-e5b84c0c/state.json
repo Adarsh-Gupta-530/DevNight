@@ -1,0 +1,505 @@
+{
+  "id": "20261223101607-e5b84c0c",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "stopped",
+  "startedAt": "2026-12-23T10:16:07.575Z",
+  "deadline": "2026-12-23T18:16:07.575Z",
+  "requested": [],
+  "watch": true,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 5,
+      "status": "failed",
+      "step": 6,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Update add() in calculator.js to throw a TypeError for non-number inputs and add corresponding tests.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Modify the `add(a, b)` function in `calculator.js` to validate that both `a` and `b` are typeof 'number' (and optionally handle NaN if considered non-number, though strict typeof check is standard). If validation fails, throw a `TypeError` with the message 'Inputs must be numbers'. Add unit tests in `calculator.test.js` covering valid number addition and error throwing for non-number inputs.",
+          "implementation_steps": [
+            "Open calculator.js and add type validation to the add(a, b) function to check if either input is not a number.",
+            "Throw a new TypeError('Inputs must be numbers') if the validation fails.",
+            "Open calculator.test.js and add test cases for add('2', 3) expecting a TypeError, and add(2, 3) returning 5.",
+            "Run the test suite to ensure all tests pass successfully."
+          ],
+          "coding_instructions": "In calculator.js, update the add function to check `typeof a !== 'number' || typeof b !== 'number'`. If true, `throw new TypeError('Inputs must be numbers');`. In calculator.test.js, add unit tests verifying both the successful addition case and the TypeError exception case."
+        },
+        "baseSha": "cfba4323e1c04acc2315dd5c699023618899715c",
+        "coding": {
+          "output": "I have successfully updated the `add(a, b)` function in `calculator.js` to validate that both inputs are numbers (`typeof` check), throwing a `TypeError('Inputs must be numbers')` otherwise. I also added unit tests in `calculator.test.js` covering valid addition (`add(2, 3)`) and error throwing for non-number inputs (`add(\"2\", 3)`), and verified that all tests pass successfully using `node --test`.",
+          "changes": [
+            {
+              "path": "calculator.js",
+              "content": "function add(a, b) {\r\n    if (typeof a !== 'number' || typeof b !== 'number') {\r\n        throw new TypeError('Inputs must be numbers');\r\n    }\r\n    return a + b;\r\n}\r\n\r\nfunction subtract(a, b) {\r\n    return a - b;\r\n}\r\n\r\nfunction multiply(a, b) {\r\n    return a * b;\r\n}\r\n\r\nmodule.exports = { add, subtract, multiply };\r\n"
+            },
+            {
+              "path": "calculator.test.js",
+              "content": "const assert = require(\"node:assert/strict\");\r\nconst test = require(\"node:test\");\r\nconst { add, subtract, multiply } = require(\"./calculator\");\r\n\r\ntest(\"add returns the sum\", () => {\r\n    assert.equal(add(2, 3), 5);\r\n});\r\n\r\ntest(\"add throws TypeError for non-number inputs\", () => {\r\n    assert.throws(() => {\r\n        add(\"2\", 3);\r\n    }, TypeError);\r\n});\r\n\r\ntest(\"subtract returns the difference\", () => {\r\n    assert.equal(subtract(5, 3), 2);\r\n});\r\n\r\ntest(\"multiply returns the product for 4 and 3\", () => {\r\n    assert.equal(multiply(4, 3), 12);\r\n});\r\n\r\ntest(\"multiply returns 0 for 5 and 0\", () => {\r\n    assert.equal(multiply(5, 0), 0);\r\n});\r\n"
+            }
+          ],
+          "deleted": []
+        },
+        "testing": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 5,
+          "passed": 5,
+          "failed": 0,
+          "error_details": null,
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ],
+          "stdout": "[root]\n\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 3.9688\n  type: 'test'\n  ...\n# Subtest: add throws TypeError for non-number inputs\nok 2 - add throws TypeError for non-number inputs\n  ---\n  duration_ms: 1.6272\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 3 - subtract returns the difference\n  ---\n  duration_ms: 0.5574\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 4 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 1.3927\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 5 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.7809\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 282.1109\n",
+          "stderr": "",
+          "exit_code": 0,
+          "test_runs": [
+            {
+              "package": "root",
+              "command": "npm test --ignore-scripts",
+              "stdout": "\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 3.9688\n  type: 'test'\n  ...\n# Subtest: add throws TypeError for non-number inputs\nok 2 - add throws TypeError for non-number inputs\n  ---\n  duration_ms: 1.6272\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 3 - subtract returns the difference\n  ---\n  duration_ms: 0.5574\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 4 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 1.3927\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 5 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.7809\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 282.1109\n",
+              "stderr": "",
+              "test_status": "passed",
+              "exit_code": 0,
+              "total_tests": 5,
+              "passed": 5,
+              "failed": 0,
+              "error_details": null
+            },
+            {
+              "package": "backend",
+              "test_status": "not_run",
+              "error_details": "No test script is configured."
+            }
+          ]
+        },
+        "quality": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": {
+            "count": 0,
+            "issues": []
+          },
+          "vulnerabilities": {
+            "count": 0,
+            "issues": []
+          },
+          "code_smells": {
+            "count": 0,
+            "issues": []
+          },
+          "maintainability_issues": 0,
+          "quality_gate": {
+            "status": "OK",
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_coverage",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "80"
+              },
+              {
+                "metric": "new_duplicated_lines_density",
+                "status": "OK",
+                "actual": "0.0",
+                "threshold": "3"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ]
+          },
+          "error_details": null
+        }
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 2,
+          "selected_issue": {
+            "number": 5,
+            "title": "add() should reject non-number inputs",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/5"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Update add() in calculator.js to throw a TypeError for non-number inputs and add corresponding tests.",
+          "suggested_solution": "Modify the `add(a, b)` function in `calculator.js` to validate that both `a` and `b` are typeof 'number' (and optionally handle NaN if considered non-number, though strict typeof check is standard). If validation fails, throw a `TypeError` with the message 'Inputs must be numbers'. Add unit tests in `calculator.test.js` covering valid number addition and error throwing for non-number inputs.",
+          "implementation_steps": [
+            "Open calculator.js and add type validation to the add(a, b) function to check if either input is not a number.",
+            "Throw a new TypeError('Inputs must be numbers') if the validation fails.",
+            "Open calculator.test.js and add test cases for add('2', 3) expecting a TypeError, and add(2, 3) returning 5.",
+            "Run the test suite to ensure all tests pass successfully."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "In calculator.js, update the add function to check `typeof a !== 'number' || typeof b !== 'number'`. If true, `throw new TypeError('Inputs must be numbers');`. In calculator.test.js, add unit tests verifying both the successful addition case and the TypeError exception case."
+        },
+        "coding_agent": {
+          "success": true,
+          "result": "I have successfully updated the `add(a, b)` function in `calculator.js` to validate that both inputs are numbers (`typeof` check), throwing a `TypeError('Inputs must be numbers')` otherwise. I also added unit tests in `calculator.test.js` covering valid addition (`add(2, 3)`) and error throwing for non-number inputs (`add(\"2\", 3)`), and verified that all tests pass successfully using `node --test`.",
+          "changed_files": [
+            "calculator.js",
+            "calculator.test.js"
+          ],
+          "deleted_files": []
+        },
+        "testing_agent": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 5,
+          "passed": 5,
+          "failed": 0,
+          "exit_code": 0,
+          "error_details": "",
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ]
+        },
+        "quality_agent": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": 0,
+          "vulnerabilities": 0,
+          "code_smells": 0,
+          "maintainability_issues": 0,
+          "quality_gate": "OK",
+          "error_details": ""
+        },
+        "pr_agent": {
+          "success": false,
+          "error_details": "Branch \"devnight/issue-5\" already exists with different changes.",
+          "pull_request": null
+        },
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "complete",
+          "generated_at": "2026-12-23T10:18:30.752Z",
+          "summary": {
+            "total_issues_processed": 2,
+            "issues_analyzed": 1,
+            "code_changes_completed": 1,
+            "tests": {
+              "status": "passed",
+              "total": 5,
+              "passed": 5,
+              "failed": 0
+            },
+            "code_quality": {
+              "status": "completed",
+              "bugs": 0,
+              "vulnerabilities": 0,
+              "code_smells": 0,
+              "maintainability_issues": 0,
+              "quality_gate": "OK"
+            },
+            "pull_requests_created": 0
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "completed",
+            "testing_agent": "passed",
+            "quality_agent": "completed",
+            "pr_agent": "failed"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "pr_agent",
+              "reason": "Branch \"devnight/issue-5\" already exists with different changes."
+            }
+          ],
+          "missing_results": []
+        }
+      },
+      "failedStep": "pr_agent",
+      "reason": "Branch \"devnight/issue-5\" already exists with different changes."
+    },
+    {
+      "number": 2,
+      "status": "pr_ready",
+      "step": 6,
+      "interrupted": 0,
+      "checkpoints": {
+        "analysis": {
+          "summary": "Add a divide function to calculator.js with zero-division handling and corresponding tests in calculator.test.js.",
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "suggested_solution": "Implement a `divide(a, b)` function in `calculator.js` that checks if `b` is 0 and throws an Error with the message 'Cannot divide by zero', otherwise returns `a / b`. Export `divide` alongside `add` and `subtract`. Add unit tests in `calculator.test.js` covering successful division and the zero-division error case.",
+          "implementation_steps": [
+            "Open calculator.js and implement the divide(a, b) function.",
+            "Add a check inside divide(a, b) for b === 0 and throw new Error('Cannot divide by zero').",
+            "Export the divide function alongside add and subtract.",
+            "Open calculator.test.js and add unit tests for divide(10, 2) returning 5 and divide(1, 0) throwing the expected error.",
+            "Run the test suite to ensure all tests pass successfully."
+          ],
+          "coding_instructions": "Modify calculator.js to implement and export the divide(a, b) function. Ensure it handles division by zero by throwing an Error with the exact message 'Cannot divide by zero'. Update calculator.test.js to include comprehensive unit tests for both valid division and the division by zero error case, ensuring all tests pass."
+        },
+        "baseSha": "cfba4323e1c04acc2315dd5c699023618899715c",
+        "coding": {
+          "output": "I have implemented the `divide(a, b)` function in `calculator.js`, exported it alongside `add`, `subtract`, and `multiply`, and added unit tests in `calculator.test.js` covering both normal division and the zero-division error case. All tests pass successfully.",
+          "changes": [
+            {
+              "path": "calculator.js",
+              "content": "function add(a, b) {\r\n    return a + b;\r\n}\r\n\r\nfunction subtract(a, b) {\r\n    return a - b;\r\n}\r\n\r\nfunction multiply(a, b) {\r\n    return a * b;\r\n}\r\n\r\nfunction divide(a, b) {\r\n    if (b === 0) {\r\n        throw new Error(\"Cannot divide by zero\");\r\n    }\r\n    return a / b;\r\n}\r\n\r\nmodule.exports = { add, subtract, multiply, divide };\r\n"
+            },
+            {
+              "path": "calculator.test.js",
+              "content": "const assert = require(\"node:assert/strict\");\r\nconst test = require(\"node:test\");\r\nconst { add, subtract, multiply, divide } = require(\"./calculator\");\r\n\r\ntest(\"add returns the sum\", () => {\r\n    assert.equal(add(2, 3), 5);\r\n});\r\n\r\ntest(\"subtract returns the difference\", () => {\r\n    assert.equal(subtract(5, 3), 2);\r\n});\r\n\r\ntest(\"multiply returns the product for 4 and 3\", () => {\r\n    assert.equal(multiply(4, 3), 12);\r\n});\r\n\r\ntest(\"multiply returns 0 for 5 and 0\", () => {\r\n    assert.equal(multiply(5, 0), 0);\r\n});\r\n\r\ntest(\"divide returns the quotient for 10 and 2\", () => {\r\n    assert.equal(divide(10, 2), 5);\r\n});\r\n\r\ntest(\"divide throws an error on division by zero\", () => {\r\n    assert.throws(() => divide(1, 0), {\r\n        message: \"Cannot divide by zero\",\r\n    });\r\n});\r\n"
+            }
+          ],
+          "deleted": []
+        },
+        "testing": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 6,
+          "passed": 6,
+          "failed": 0,
+          "error_details": null,
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ],
+          "stdout": "[root]\n\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 3.0606\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 2 - subtract returns the difference\n  ---\n  duration_ms: 0.5519\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 3 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.4138\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 4 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.3319\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 5 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 1.3797\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 6 - divide throws an error on division by zero\n  ---\n  duration_ms: 3.2637\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 270.2254\n",
+          "stderr": "",
+          "exit_code": 0,
+          "test_runs": [
+            {
+              "package": "root",
+              "command": "npm test --ignore-scripts",
+              "stdout": "\n> devnight-sandbox@1.0.0 test\n> node --test --test-reporter=tap\n\nTAP version 13\n# Subtest: add returns the sum\nok 1 - add returns the sum\n  ---\n  duration_ms: 3.0606\n  type: 'test'\n  ...\n# Subtest: subtract returns the difference\nok 2 - subtract returns the difference\n  ---\n  duration_ms: 0.5519\n  type: 'test'\n  ...\n# Subtest: multiply returns the product for 4 and 3\nok 3 - multiply returns the product for 4 and 3\n  ---\n  duration_ms: 0.4138\n  type: 'test'\n  ...\n# Subtest: multiply returns 0 for 5 and 0\nok 4 - multiply returns 0 for 5 and 0\n  ---\n  duration_ms: 0.3319\n  type: 'test'\n  ...\n# Subtest: divide returns the quotient for 10 and 2\nok 5 - divide returns the quotient for 10 and 2\n  ---\n  duration_ms: 1.3797\n  type: 'test'\n  ...\n# Subtest: divide throws an error on division by zero\nok 6 - divide throws an error on division by zero\n  ---\n  duration_ms: 3.2637\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 270.2254\n",
+              "stderr": "",
+              "test_status": "passed",
+              "exit_code": 0,
+              "total_tests": 6,
+              "passed": 6,
+              "failed": 0,
+              "error_details": null
+            },
+            {
+              "package": "backend",
+              "test_status": "not_run",
+              "error_details": "No test script is configured."
+            }
+          ]
+        },
+        "quality": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": {
+            "count": 0,
+            "issues": []
+          },
+          "vulnerabilities": {
+            "count": 0,
+            "issues": []
+          },
+          "code_smells": {
+            "count": 0,
+            "issues": []
+          },
+          "maintainability_issues": 0,
+          "quality_gate": {
+            "status": "OK",
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_coverage",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "80"
+              },
+              {
+                "metric": "new_duplicated_lines_density",
+                "status": "OK",
+                "actual": "0.0",
+                "threshold": "3"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ]
+          },
+          "error_details": null
+        },
+        "pr": {
+          "success": true,
+          "branch": "devnight/issue-2",
+          "base": "main",
+          "commit": "39c939117eec14b0cb8099062af6b27ef7db5f1c",
+          "pull_request": {
+            "number": 8,
+            "title": "Issue #2: Add a divide function",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/8"
+          }
+        }
+      },
+      "result": {
+        "issue_agent": {
+          "total_issues": 2,
+          "selected_issue": {
+            "number": 2,
+            "title": "Add a divide function",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/2"
+          }
+        },
+        "analysis_agent": {
+          "summary": "Add a divide function to calculator.js with zero-division handling and corresponding tests in calculator.test.js.",
+          "suggested_solution": "Implement a `divide(a, b)` function in `calculator.js` that checks if `b` is 0 and throws an Error with the message 'Cannot divide by zero', otherwise returns `a / b`. Export `divide` alongside `add` and `subtract`. Add unit tests in `calculator.test.js` covering successful division and the zero-division error case.",
+          "implementation_steps": [
+            "Open calculator.js and implement the divide(a, b) function.",
+            "Add a check inside divide(a, b) for b === 0 and throw new Error('Cannot divide by zero').",
+            "Export the divide function alongside add and subtract.",
+            "Open calculator.test.js and add unit tests for divide(10, 2) returning 5 and divide(1, 0) throwing the expected error.",
+            "Run the test suite to ensure all tests pass successfully."
+          ],
+          "priority": "Medium",
+          "difficulty": "Easy",
+          "coding_instructions": "Modify calculator.js to implement and export the divide(a, b) function. Ensure it handles division by zero by throwing an Error with the exact message 'Cannot divide by zero'. Update calculator.test.js to include comprehensive unit tests for both valid division and the division by zero error case, ensuring all tests pass."
+        },
+        "coding_agent": {
+          "success": true,
+          "result": "I have implemented the `divide(a, b)` function in `calculator.js`, exported it alongside `add`, `subtract`, and `multiply`, and added unit tests in `calculator.test.js` covering both normal division and the zero-division error case. All tests pass successfully.",
+          "changed_files": [
+            "calculator.js",
+            "calculator.test.js"
+          ],
+          "deleted_files": []
+        },
+        "testing_agent": {
+          "success": true,
+          "test_status": "passed",
+          "total_tests": 6,
+          "passed": 6,
+          "failed": 0,
+          "exit_code": 0,
+          "error_details": "",
+          "warnings": [
+            {
+              "package": "backend",
+              "details": "No test script is configured."
+            }
+          ]
+        },
+        "quality_agent": {
+          "success": true,
+          "quality_status": "completed",
+          "bugs": 0,
+          "vulnerabilities": 0,
+          "code_smells": 0,
+          "maintainability_issues": 0,
+          "quality_gate": "OK",
+          "error_details": ""
+        },
+        "pr_agent": {
+          "success": true,
+          "branch": "devnight/issue-2",
+          "base": "main",
+          "commit": "39c939117eec14b0cb8099062af6b27ef7db5f1c",
+          "pull_request": {
+            "number": 8,
+            "title": "Issue #2: Add a divide function",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/8"
+          }
+        },
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "complete",
+          "generated_at": "2026-12-23T10:21:28.835Z",
+          "summary": {
+            "total_issues_processed": 2,
+            "issues_analyzed": 1,
+            "code_changes_completed": 1,
+            "tests": {
+              "status": "passed",
+              "total": 6,
+              "passed": 6,
+              "failed": 0
+            },
+            "code_quality": {
+              "status": "completed",
+              "bugs": 0,
+              "vulnerabilities": 0,
+              "code_smells": 0,
+              "maintainability_issues": 0,
+              "quality_gate": "OK"
+            },
+            "pull_requests_created": 1
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "completed",
+            "coding_agent": "completed",
+            "testing_agent": "passed",
+            "quality_agent": "completed",
+            "pr_agent": "completed"
+          },
+          "pull_requests": [
+            {
+              "number": 8,
+              "title": "Issue #2: Add a divide function",
+              "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/pull/8"
+            }
+          ],
+          "failed_tasks": [],
+          "missing_results": []
+        }
+      }
+    }
+  ],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T11:17:33.428Z",
+  "endedAt": "2026-12-23T11:17:33.428Z"
+}

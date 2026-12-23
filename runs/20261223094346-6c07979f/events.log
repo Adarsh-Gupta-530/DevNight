@@ -1,0 +1,37 @@
+{"time":"2026-12-23T09:43:46.862Z","message":"Night shift started"}
+{"time":"2026-12-23T09:43:49.255Z","message":"3 issue(s) in this session"}
+{"time":"2026-12-23T09:43:49.262Z","message":"Issue #5: picked up","issue":5}
+{"time":"2026-12-23T09:43:50.027Z","message":"Issue #5: analysis started (step 2 of 6)","issue":5}
+{"time":"2026-12-23T09:43:52.290Z","message":"Issue #5: analysis finished","issue":5}
+{"time":"2026-12-23T09:43:55.642Z","message":"Issue #5: coding started (step 3 of 6)","issue":5}
+{"time":"2026-12-23T09:44:16.103Z","message":"Issue #5: coding saved","issue":5}
+{"time":"2026-12-23T09:44:16.113Z","message":"Issue #5: testing started (step 4 of 6)","issue":5}
+{"time":"2026-12-23T09:44:18.203Z","message":"Issue #5: testing finished","issue":5}
+{"time":"2026-12-23T09:44:18.214Z","message":"Issue #5: quality started (step 5 of 6)","issue":5}
+{"time":"2026-12-23T09:45:59.355Z","message":"Issue #5: quality finished","issue":5}
+{"time":"2026-12-23T09:45:59.381Z","message":"Issue #5: pr started (step 6 of 6)","issue":5}
+{"time":"2026-12-23T09:46:06.856Z","message":"Issue #5: pr finished","issue":5}
+{"time":"2026-12-23T09:46:07.297Z","message":"Issue #5: pull request is ready for review","issue":5}
+{"time":"2026-12-23T09:46:07.308Z","message":"Issue #4: picked up","issue":4}
+{"time":"2026-12-23T09:46:08.597Z","message":"Issue #4: analysis started (step 2 of 6)","issue":4}
+{"time":"2026-12-23T09:46:10.502Z","message":"Issue #4: analysis finished","issue":4}
+{"time":"2026-12-23T09:46:13.967Z","message":"Issue #4: coding started (step 3 of 6)","issue":4}
+{"time":"2026-12-23T09:47:12.989Z","message":"Issue #4: coding saved","issue":4}
+{"time":"2026-12-23T09:47:12.998Z","message":"Issue #4: testing started (step 4 of 6)","issue":4}
+{"time":"2026-12-23T09:47:14.936Z","message":"Issue #4: testing finished","issue":4}
+{"time":"2026-12-23T09:47:14.944Z","message":"Issue #4: quality started (step 5 of 6)","issue":4}
+{"time":"2026-12-23T09:48:54.378Z","message":"Issue #4: quality finished","issue":4}
+{"time":"2026-12-23T09:48:54.851Z","message":"Issue #4: failed at pr_agent: EPERM: operation not permitted, rename 'C:\\Users\\HP\\OneDrive\\Desktop\\DevNight2\\runs\\20261223094346-6c07979f\\state.json.tmp' -> 'C:\\Users\\HP\\OneDrive\\Desktop\\DevNight2\\runs\\20261223094346-6c07979f\\state.json'","issue":4}
+{"time":"2026-12-23T09:48:54.863Z","message":"Issue #2: picked up","issue":2}
+{"time":"2026-12-23T09:48:56.498Z","message":"Issue #2: analysis started (step 2 of 6)","issue":2}
+{"time":"2026-12-23T09:48:59.296Z","message":"Issue #2: analysis finished","issue":2}
+{"time":"2026-12-23T09:49:02.977Z","message":"Issue #2: coding started (step 3 of 6)","issue":2}
+{"time":"2026-12-23T09:49:29.424Z","message":"Issue #2: coding saved","issue":2}
+{"time":"2026-12-23T09:49:29.433Z","message":"Issue #2: testing started (step 4 of 6)","issue":2}
+{"time":"2026-12-23T09:49:31.390Z","message":"Issue #2: testing finished","issue":2}
+{"time":"2026-12-23T09:49:31.400Z","message":"Issue #2: quality started (step 5 of 6)","issue":2}
+{"time":"2026-12-23T09:51:01.074Z","message":"Issue #2: quality finished","issue":2}
+{"time":"2026-12-23T09:51:01.552Z","message":"Issue #2: failed at quality_agent: Code quality gate status is ERROR.","issue":2}
+{"time":"2026-12-23T09:51:01.561Z","message":"Idle: waiting for new issues"}
+{"time":"2026-12-23T09:52:46.867Z","message":"Stop requested; finishing the current issue first"}
+{"time":"2026-12-23T09:52:46.879Z","message":"Night shift stopped"}

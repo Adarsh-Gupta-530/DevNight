@@ -1,0 +1,234 @@
+{
+  "id": "20261223141400-1c3e4a85",
+  "repo": "Adarsh-Gupta-530/devnight-sandbox",
+  "status": "completed",
+  "startedAt": "2026-12-23T14:14:00.625Z",
+  "deadline": "2026-12-23T22:14:00.625Z",
+  "requested": [],
+  "watch": false,
+  "fetched": true,
+  "issues": [
+    {
+      "number": 11,
+      "status": "failed",
+      "step": 2,
+      "interrupted": 0,
+      "checkpoints": {},
+      "result": {
+        "issue_agent": {
+          "total_issues": 3,
+          "selected_issue": {
+            "number": 11,
+            "title": "Add todo list",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/11"
+          }
+        },
+        "analysis_agent": {
+          "success": false,
+          "error_details": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+        },
+        "coding_agent": null,
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T14:14:18.720Z",
+          "summary": {
+            "total_issues_processed": 3,
+            "issues_analyzed": 1,
+            "code_changes_completed": null,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "failed",
+            "coding_agent": "not_provided",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "analysis_agent",
+              "reason": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+            }
+          ],
+          "missing_results": [
+            "coding_agent",
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "analysis_agent",
+      "reason": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "number": 10,
+      "status": "failed",
+      "step": 2,
+      "interrupted": 0,
+      "checkpoints": {},
+      "result": {
+        "issue_agent": {
+          "total_issues": 3,
+          "selected_issue": {
+            "number": 10,
+            "title": "Add email validator",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/10"
+          }
+        },
+        "analysis_agent": {
+          "success": false,
+          "error_details": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+        },
+        "coding_agent": null,
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T14:14:20.414Z",
+          "summary": {
+            "total_issues_processed": 3,
+            "issues_analyzed": 1,
+            "code_changes_completed": null,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "failed",
+            "coding_agent": "not_provided",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "analysis_agent",
+              "reason": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+            }
+          ],
+          "missing_results": [
+            "coding_agent",
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "analysis_agent",
+      "reason": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "number": 9,
+      "status": "failed",
+      "step": 2,
+      "interrupted": 0,
+      "checkpoints": {},
+      "result": {
+        "issue_agent": {
+          "total_issues": 3,
+          "selected_issue": {
+            "number": 9,
+            "title": "Add string utilities",
+            "url": "https://github.com/Adarsh-Gupta-530/devnight-sandbox/issues/9"
+          }
+        },
+        "analysis_agent": {
+          "success": false,
+          "error_details": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+        },
+        "coding_agent": null,
+        "testing_agent": null,
+        "quality_agent": null,
+        "pr_agent": null,
+        "report_agent": {
+          "report_status": "generated",
+          "coverage_status": "partial",
+          "generated_at": "2026-12-23T14:14:26.099Z",
+          "summary": {
+            "total_issues_processed": 3,
+            "issues_analyzed": 1,
+            "code_changes_completed": null,
+            "tests": {
+              "status": "not_provided",
+              "total": null,
+              "passed": null,
+              "failed": null
+            },
+            "code_quality": {
+              "status": "not_provided",
+              "bugs": null,
+              "vulnerabilities": null,
+              "code_smells": null,
+              "maintainability_issues": null,
+              "quality_gate": null
+            },
+            "pull_requests_created": null
+          },
+          "agent_statuses": {
+            "issue_agent": "completed",
+            "analysis_agent": "failed",
+            "coding_agent": "not_provided",
+            "testing_agent": "not_provided",
+            "quality_agent": "not_provided",
+            "pr_agent": "not_provided"
+          },
+          "pull_requests": [],
+          "failed_tasks": [
+            {
+              "agent": "analysis_agent",
+              "reason": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+            }
+          ],
+          "missing_results": [
+            "coding_agent",
+            "testing_agent",
+            "quality_agent",
+            "pr_agent"
+          ]
+        }
+      },
+      "failedStep": "analysis_agent",
+      "reason": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    }
+  ],
+  "interruptions": [],
+  "heartbeatAt": "2026-12-23T14:14:26.115Z",
+  "endedAt": "2026-12-23T14:14:26.114Z"
+}

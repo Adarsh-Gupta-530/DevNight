@@ -1,0 +1,8 @@
+{"time":"2026-12-23T08:55:28.852Z","message":"Night shift started"}
+{"time":"2026-12-23T08:55:31.184Z","message":"1 issue(s) in this session"}
+{"time":"2026-12-23T08:55:31.194Z","message":"Issue #1: picked up","issue":1}
+{"time":"2026-12-23T08:55:31.979Z","message":"Issue #1: analysis started (step 2 of 6)","issue":1}
+{"time":"2026-12-23T08:55:34.799Z","message":"Issue #1: analysis finished","issue":1}
+{"time":"2026-12-23T08:55:38.047Z","message":"Issue #1: coding started (step 3 of 6)","issue":1}
+{"time":"2026-12-23T08:55:39.984Z","message":"Issue #1: failed at coding_agent: Tirion exited with code 1. error: no provider is configured\n  cause: choose primary credentials in this Provider profile's Authentication settings\n  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary","issue":1}
+{"time":"2026-12-23T08:55:39.997Z","message":"Night shift completed"}
