@@ -1,0 +1,9 @@
+{
+  "name": "devnight",
+  "private": true,
+  "scripts": {
+    "setup": "npm ci --prefix backend && npm ci --prefix frontend && npm run build --prefix frontend",
+    "start": "node backend/server.js",
+    "check": "npm test --prefix backend"
+  }
+}
